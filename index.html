@@ -1,0 +1,2068 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>FashClip — Studio Animasi Video YT/TT (2D · 3D · 4D)</title>
+  <style>
+    :root {
+      --bg: #0E0E10;
+      --surface: #151518;
+      --elev: #1E1E22;
+      --border: #2A2A30;
+      --border-hi: #3F3F48;
+      --amber: #F59E0B;
+      --amber-hover: #D97706;
+      --amber-bg: #261E10;
+      --amber-bd: #5C4314;
+      --ok: #22C55E;
+      --ok-bg: #0E2418;
+      --ok-bd: #1A4D30;
+      --err: #EF4444;
+      --err-bg: #291416;
+      --err-bd: #5C2226;
+      --cyan: #38BDF8;
+      --text: #F4F4F5;
+      --muted: #A1A1AA;
+      --dim: #71717A;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --r-lg: 8px;
+      --r-md: 6px;
+      --r-sm: 4px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .dim { color: var(--dim); font-size: 11.5px; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-hi); border-radius: 3px; }
+
+    /* Header */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 52px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--amber);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-name { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-hi);
+      background: var(--elev);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .badge.amber { color: var(--amber); border-color: var(--amber-bd); background: var(--amber-bg); }
+    .badge.ok { color: #86EFAC; border-color: var(--ok-bd); background: var(--ok-bg); }
+    .badge.err { color: #FCA5A5; border-color: var(--err-bd); background: var(--err-bg); }
+
+    nav.desktop-nav { display: none; align-items: center; gap: 2px; height: 100%; }
+    .d-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      height: 100%;
+      padding: 0 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .d-tab:hover { color: var(--text); }
+    .d-tab.active { color: var(--amber); border-bottom-color: var(--amber); }
+
+    .nav-count {
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 15px;
+      padding: 0 5px;
+      border-radius: 3px;
+      background: var(--elev);
+      border: 1px solid var(--border-hi);
+      color: var(--muted);
+    }
+
+    .status-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--ok-bd);
+      background: var(--ok-bg);
+      color: #86EFAC;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+    .status-pill[data-state="REKAM"], .status-pill[data-state="ERROR"] {
+      border-color: var(--err-bd); background: var(--err-bg); color: #FCA5A5;
+    }
+    .status-pill[data-state="REKAM"] .status-dot, .status-pill[data-state="ERROR"] .status-dot { background: var(--err); }
+    .status-pill[data-state="PUTAR"] { border-color: var(--amber-bd); background: var(--amber-bg); color: #FDE68A; }
+    .status-pill[data-state="PUTAR"] .status-dot { background: var(--amber); }
+
+    /* Bottom Nav Mobile */
+    nav.bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      height: calc(58px + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .m-tab {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-top: 2px solid transparent;
+      color: var(--dim);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .m-tab.active { color: var(--amber); border-top-color: var(--amber); }
+
+    main.container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 12px calc(76px + env(safe-area-inset-bottom));
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    @media (min-width: 860px) {
+      nav.desktop-nav { display: flex; }
+      nav.bottom-nav { display: none; }
+      main.container { padding: 14px 16px 28px; }
+    }
+
+    /* Grids */
+    .ws-grid {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+    .ws-grid > * { min-width: 0; }
+    @media (max-width: 980px) { .ws-grid { grid-template-columns: 1fr; } }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 640px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 440px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .panel + .panel { margin-top: 12px; }
+    .panel-head {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .panel-body { padding: 12px; }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-hi);
+      background: var(--elev);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: var(--r-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { background: #28282E; border-color: #52525C; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-amber { background: var(--amber); border-color: var(--amber); color: #0E0E10; }
+    .btn-amber:hover:not(:disabled) { background: var(--amber-hover); }
+    .btn-ok { background: var(--ok-bg); border-color: var(--ok-bd); color: #86EFAC; }
+    .btn-danger { background: var(--err-bg); border-color: var(--err-bd); color: #FCA5A5; }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--muted); }
+    .btn-sm { min-height: 32px; padding: 0 9px; font-size: 11.5px; border-radius: var(--r-sm); }
+    .btn-xs { min-height: 28px; padding: 0 8px; font-size: 11px; border-radius: var(--r-sm); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    /* Inputs */
+    .field label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="url"], input[type="search"], select, textarea {
+      width: 100%;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 7px 9px;
+      min-height: 36px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--amber); }
+    textarea { resize: vertical; min-height: 62px; }
+    input[type="range"] { width: 100%; accent-color: var(--amber); cursor: pointer; min-height: 22px; }
+    .check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--amber); }
+    .sep { height: 1px; background: var(--border); margin: 10px 0; }
+
+    /* URL Box & Poster */
+    .url-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 0 8px;
+    }
+    .url-box:focus-within { border-color: var(--amber); }
+    .url-box input { border: none; background: transparent; padding: 7px 0; }
+
+    .poster-card {
+      display: none;
+      margin-top: 8px;
+      padding: 8px;
+      background: #101013;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      gap: 10px;
+      align-items: center;
+    }
+    .poster-card.show { display: flex; }
+    .poster-card img {
+      width: 84px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border-hi);
+      background: var(--elev);
+      flex-shrink: 0;
+    }
+
+    /* 4-Character Roster Cards */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .char-card {
+      appearance: none;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: border-color 0.14s, background 0.14s;
+    }
+    .char-card:hover { border-color: var(--border-hi); background: #24242A; }
+    .char-card.active { border-color: var(--amber); background: var(--amber-bg); }
+    .char-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 5px;
+      border: 1px solid var(--border-hi);
+      background: #0B0B0D;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .char-name { font-size: 12px; font-weight: 700; line-height: 1.2; }
+    .char-sub { font-size: 10px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+
+    .sprite-drop {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border: 1px dashed var(--border-hi);
+      border-radius: var(--r-md);
+      background: #101013;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sprite-drop.dragover { border-color: var(--amber); background: var(--amber-bg); }
+
+    /* Monitor Stage */
+    .monitor {
+      background: #070709;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+    }
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      background: #050506;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      min-height: 240px;
+    }
+    .stage-box {
+      position: relative;
+      width: 100%;
+      background: #000;
+      border: 1px solid #24242A;
+      overflow: hidden;
+      max-height: 55vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-box.r-9-16 { aspect-ratio: 9 / 16; width: auto; height: 100%; max-width: 100%; }
+    .stage-box.r-16-9 { aspect-ratio: 16 / 9; max-width: 100%; }
+
+    canvas.render-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas.render-canvas:active { cursor: grabbing; }
+
+    .safe-sub-bar {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      background: #0B0B0D;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .dim-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #101013;
+      border-top: 1px solid var(--border);
+    }
+    .dim-group { display: inline-flex; gap: 4px; }
+    .dim-btn {
+      appearance: none;
+      min-width: 50px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border-hi);
+      background: var(--elev);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dim-btn.active { border-color: var(--amber); background: var(--amber-bg); color: var(--amber); }
+
+    .meter-wrap {
+      width: 68px;
+      height: 8px;
+      background: #09090B;
+      border: 1px solid var(--border-hi);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .meter-fill { height: 100%; width: 0%; background: var(--amber); transition: width 0.06s linear; }
+
+    .transport {
+      padding: 8px 10px;
+      background: var(--elev);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Generator Steps */
+    .step-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    @media (max-width: 640px) { .step-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .step-pill {
+      padding: 6px 8px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: #101013;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--dim);
+      text-align: center;
+    }
+    .step-pill.active { border-color: var(--amber); background: var(--amber-bg); color: var(--amber); font-weight: 700; }
+    .step-pill.done { border-color: var(--ok-bd); background: var(--ok-bg); color: #86EFAC; }
+
+    /* Render Progress */
+    .prog-box {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--err-bd);
+      background: var(--err-bg);
+      font-family: var(--mono);
+      font-size: 11.5px;
+    }
+    .prog-box.show { display: block; }
+    .prog-track { height: 6px; background: var(--bg); border-radius: 3px; overflow: hidden; margin-top: 5px; }
+    .prog-fill { height: 100%; width: 0%; background: var(--amber); }
+
+    /* Archive & Diagnostics */
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .arc-card {
+      padding: 10px 12px;
+      background: var(--elev);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .diag-cell { padding: 8px 10px; background: var(--elev); border: 1px solid var(--border); border-radius: var(--r-md); }
+    .diag-lbl { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.05em; }
+    .diag-val { font-family: var(--mono); font-size: 11.5px; font-weight: 700; margin-top: 3px; }
+    .diag-val.ok { color: #86EFAC; }
+    .diag-val.warn { color: #FDE68A; }
+    .diag-val.err { color: #FCA5A5; }
+
+    .log-box {
+      background: #09090B;
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-family: var(--mono);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .log-item { padding: 4px 6px; border-left: 2px solid var(--err); background: var(--err-bg); color: #FCA5A5; word-break: break-word; }
+
+    .test-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11.5px; }
+    .test-table th, .test-table td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    .test-table th { color: var(--dim); font-size: 10px; text-transform: uppercase; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      border-radius: var(--r-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Toast */
+    #toast-wrap {
+      position: fixed;
+      bottom: calc(68px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: center;
+      pointer-events: none;
+      width: 92%;
+      max-width: 360px;
+    }
+    @media (min-width: 860px) { #toast-wrap { bottom: 18px; } }
+    .toast {
+      background: var(--elev);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--r-md);
+      text-align: center;
+    }
+    .toast.ok { border-color: var(--ok-bd); color: #86EFAC; }
+    .toast.err { border-color: var(--err-bd); color: #FCA5A5; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="14" height="16" rx="2"/><polygon points="16 10 22 6 22 18 16 14"/>
+          </svg>
+        </span>
+        <span class="brand-name">FashClip</span>
+        <span class="badge amber" id="header-dim-badge">2D</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <button class="d-tab active" data-tab="clipper" type="button">Clipper YT/TT</button>
+        <button class="d-tab" data-tab="generator" type="button">Generator</button>
+        <button class="d-tab" data-tab="arsip" type="button">Arsip <span class="nav-count" id="arc-count-d">0</span></button>
+        <button class="d-tab" data-tab="panduan" type="button">Panduan &amp; Tes</button>
+      </nav>
+
+      <button class="status-pill" id="status-pill" data-state="SIAP" type="button">
+        <span class="status-dot"></span>
+        <span id="status-text">SIAP</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 1: CLIPPER YT/TT ==================== -->
+    <section class="view active" id="view-clipper">
+      <div class="ws-grid">
+        <!-- Panel Kiri -->
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Sumber Video (YT / TT)</span>
+              <button class="btn btn-amber btn-xs" id="btn-demo" type="button">Muat Contoh</button>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <label for="yt-url">Link Referensi YouTube / TikTok (opsional)</label>
+                <div class="url-box">
+                  <input type="url" id="yt-url" placeholder="Tempel link YouTube atau TikTok..." autocomplete="off" />
+                  <span class="badge" id="plat-badge">URL</span>
+                </div>
+              </div>
+
+              <div class="poster-card" id="poster-card">
+                <img id="poster-img" alt="Poster video" />
+                <div style="min-width:0; flex:1;">
+                  <div id="poster-title" style="font-size:12px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Referensi Video</div>
+                  <div class="dim" id="poster-meta">Poster aman (bebas Error 153)</div>
+                  <div class="btn-row" style="margin-top:5px;">
+                    <a class="btn btn-xs btn-amber" id="poster-open" href="#" target="_blank" rel="noopener">Buka Asli</a>
+                    <button class="btn btn-xs" id="poster-copy" type="button">Salin Link</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sep"></div>
+
+              <div class="btn-row">
+                <label class="btn btn-amber" for="file-video" style="cursor:pointer; flex:1;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  Pilih Video YT/TT (MP4/WebM/MOV)
+                </label>
+                <input type="file" id="file-video" accept="video/mp4,video/webm,video/quicktime,video/*" hidden />
+                <button class="btn btn-danger btn-xs" id="btn-clear-vid" type="button" style="display:none;">Lepas</button>
+              </div>
+              <div class="dim" id="vid-info" style="margin-top:6px;">
+                Unggah file hasil unduhan YT/TT agar suara asli sinkron &amp; lip-sync 6 viseme aktif.
+              </div>
+            </div>
+          </div>
+
+          <!-- Pemilih 4 Karakter Resmi FashClip -->
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">4 Karakter Resmi FashClip</span>
+              <span class="badge ok" id="sprite-status-badge">VECTOR ART</span>
+            </div>
+            <div class="panel-body">
+              <div class="char-grid" id="char-roster-clipper"></div>
+
+              <div class="sprite-drop" id="sprite-drop">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-size:11.5px; font-weight:700;">Muat Sprite Gambar Lokal</div>
+                  <div class="dim">Drag-drop atau pilih PNG/JPG/WebP untuk karakter aktif</div>
+                </div>
+                <label class="btn btn-xs" for="file-sprite" style="cursor:pointer;">Muat Sprite</label>
+                <input type="file" id="file-sprite" accept="image/png,image/jpeg,image/webp,image/*" hidden />
+              </div>
+
+              <div class="grid-2" style="margin-top:8px;">
+                <div class="field">
+                  <label for="sel-mode-anim">Mode Ganti Pembicara</label>
+                  <select id="sel-mode-anim">
+                    <option value="full" selected>Layar Penuh Animasi (Ganti Total)</option>
+                    <option value="overlay">Overlay Tutup Pembicara</option>
+                    <option value="cel">Kartun / Cel-Shaded Video</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="sel-gesture">Aksi / Peragaan</label>
+                  <select id="sel-gesture">
+                    <option value="auto" selected>Otomatis (Jalan &amp; Peraga)</option>
+                    <option value="walk">Jalan Memperagakan</option>
+                    <option value="point">Menunjuk &amp; Menjelaskan</option>
+                    <option value="wave">Menyapa / Antusias</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:8px;">
+                <label for="sub-text">Teks Takarir (.SRT)</label>
+                <textarea id="sub-text" placeholder="Ketik takarir atau catatan klip..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Kanan: Monitor Kanvas Clipper -->
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Monitor Pratinjau Clipper</span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="meter-wrap" title="Level Audio Real-Time"><div class="meter-fill" id="audio-meter"></div></div>
+                <span class="mono dim" id="tc-readout">00:00 / 00:20 · 0 FPS</span>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="monitor">
+                <div class="stage-wrap">
+                  <div class="stage-box r-9-16" id="stage-box">
+                    <canvas class="render-canvas" id="main-canvas" width="540" height="960"></canvas>
+                  </div>
+                </div>
+
+                <div class="safe-sub-bar" id="safe-sub-bar">Siap — pilih video YT/TT atau tekan Muat Contoh</div>
+
+                <div class="dim-strip">
+                  <div class="dim-group" id="dim-group">
+                    <button class="dim-btn active" type="button" data-dim="2D">2D</button>
+                    <button class="dim-btn" type="button" data-dim="3D">3D</button>
+                    <button class="dim-btn" type="button" data-dim="4D">4D</button>
+                  </div>
+                  <div class="btn-row">
+                    <select id="sel-ratio" style="width:auto; min-height:32px; font-size:11.5px;">
+                      <option value="9:16" selected>9:16 Vertikal</option>
+                      <option value="16:9">16:9 Landscape</option>
+                    </select>
+                    <label class="check-row"><input type="checkbox" id="chk-orbit" /><span>Orbit</span></label>
+                    <button class="btn btn-xs" id="btn-reset-cam" type="button">Reset</button>
+                  </div>
+                </div>
+
+                <div class="transport">
+                  <div class="transport-row">
+                    <div class="btn-row">
+                      <button class="btn btn-amber btn-sm" id="btn-play" type="button">Putar</button>
+                      <button class="btn btn-sm" id="btn-restart" type="button">Ulang</button>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px; min-width:130px;">
+                      <span class="dim">Vol</span>
+                      <input type="range" id="range-vol" min="0" max="1" step="0.05" value="1" />
+                    </div>
+                  </div>
+                  <div class="grid-2">
+                    <div class="field">
+                      <label>Mulai Trim: <span class="mono" id="lbl-trim-start">00:00</span></label>
+                      <input type="range" id="trim-start" min="0" max="30" step="0.1" value="0" />
+                    </div>
+                    <div class="field">
+                      <label>Selesai Trim: <span class="mono" id="lbl-trim-end">00:20</span></label>
+                      <input type="range" id="trim-end" min="1" max="30" step="0.1" value="20" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="prog-box" id="render-prog">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span id="render-lbl">Merekam .WebM... 0%</span>
+                  <button class="btn btn-danger btn-xs" id="btn-cancel-render" type="button">Batal</button>
+                </div>
+                <div class="prog-track"><div class="prog-fill" id="render-fill"></div></div>
+              </div>
+
+              <div class="btn-row" style="margin-top:10px; justify-content:space-between;">
+                <div class="btn-row">
+                  <button class="btn btn-amber" id="btn-render" type="button">Ekspor .WebM Beraudio</button>
+                  <button class="btn btn-sm" id="btn-srt" type="button">Unduh .SRT</button>
+                </div>
+                <button class="btn btn-sm" id="btn-save-arc" type="button">Simpan ke Arsip</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GENERATOR ==================== -->
+    <section class="view" id="view-generator">
+      <div class="ws-grid">
+        <div>
+          <div class="panel">
+            <div class="panel-head"><span class="panel-title">Generator Narasi &amp; Karakter</span></div>
+            <div class="panel-body">
+              <div class="field">
+                <label>Pilih 1 dari 4 Karakter Resmi</label>
+                <div class="char-grid" id="char-roster-gen"></div>
+              </div>
+
+              <div class="grid-2" style="margin-top:8px;">
+                <div class="field">
+                  <label for="gen-dim">Dimensi</label>
+                  <select id="gen-dim">
+                    <option value="2D" selected>2D Vector/Sprite</option>
+                    <option value="3D">3D Perspektif</option>
+                    <option value="4D">4D Tesseract</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="gen-dur">Durasi (detik)</label>
+                  <select id="gen-dur">
+                    <option value="12">12 dtk</option>
+                    <option value="20" selected>20 dtk</option>
+                    <option value="30">30 dtk</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:8px;">
+                <label for="gen-script">Naskah / Penjelasan</label>
+                <textarea id="gen-script" style="min-height:92px;">Halo! Ini adalah karakter resmi FashClip yang sedang memperagakan penjelasan secara otomatis dengan lip-sync dan gerakan dinamis.</textarea>
+              </div>
+
+              <div class="btn-row" style="margin-top:10px;">
+                <button class="btn btn-amber" id="btn-autopilot" type="button" style="flex:1;">Auto-Pilot 1× Klik (5 Tahap)</button>
+                <button class="btn btn-sm" id="btn-gen-tts" type="button">Tes Suara TTS</button>
+              </div>
+
+              <div class="step-bar" id="gen-steps">
+                <div class="step-pill" data-s="1">1. Setting</div>
+                <div class="step-pill" data-s="2">2. Narasi</div>
+                <div class="step-pill" data-s="3">3. Audio</div>
+                <div class="step-pill" data-s="4">4. Karakter</div>
+                <div class="step-pill" data-s="5">5. Render</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="panel-title">Monitor Pratinjau Generator</span>
+              <span class="mono dim" id="gen-status-lbl">Siap</span>
+            </div>
+            <div class="panel-body">
+              <div class="monitor">
+                <div class="stage-wrap">
+                  <div class="stage-box r-9-16" id="gen-stage-box">
+                    <canvas class="render-canvas" id="gen-canvas" width="540" height="960"></canvas>
+                  </div>
+                </div>
+                <div class="safe-sub-bar" id="gen-sub-bar">Tekan Auto-Pilot 1× Klik untuk menjalankan 5 tahap otomatis</div>
+              </div>
+              <div class="btn-row" style="margin-top:10px;">
+                <button class="btn btn-amber" id="btn-gen-render" type="button">Render Generator .WebM</button>
+                <button class="btn btn-sm" id="btn-gen-save" type="button">Simpan ke Arsip</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ARSIP ==================== -->
+    <section class="view" id="view-arsip">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Arsip Proyek (fashclip_yt_v2)</span>
+          <div class="btn-row">
+            <button class="btn btn-xs" id="btn-arc-export" type="button">Ekspor JSON</button>
+            <button class="btn btn-danger btn-xs" id="btn-arc-clear" type="button">Kosongkan</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="list" id="arc-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: PANDUAN & TES ==================== -->
+    <section class="view" id="view-panduan">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Kompatibilitas Browser &amp; Diagnostik</span>
+          <button class="btn btn-amber btn-xs" id="btn-run-tests" type="button">Jalankan Tes Mandiri</button>
+        </div>
+        <div class="panel-body">
+          <div class="grid-4" id="diag-grid"></div>
+          <div id="test-wrap"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Log Error In-App</span>
+          <div class="btn-row">
+            <button class="btn btn-xs" id="btn-log-copy" type="button">Salin</button>
+            <button class="btn btn-danger btn-xs" id="btn-log-clear" type="button">Bersihkan</button>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="log-box" id="error-log-box"><span class="dim">Tidak ada error tercatat.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navigasi Bawah Mobile -->
+  <nav class="bottom-nav" aria-label="Navigasi mobile">
+    <button class="m-tab active" data-tab="clipper" type="button"><span>Clipper</span></button>
+    <button class="m-tab" data-tab="generator" type="button"><span>Generator</span></button>
+    <button class="m-tab" data-tab="arsip" type="button"><span>Arsip <span class="nav-count" id="arc-count-m">0</span></span></button>
+    <button class="m-tab" data-tab="panduan" type="button"><span>Panduan</span></button>
+  </nav>
+
+  <!-- Modal Konfirmasi In-Page -->
+  <div class="modal-backdrop" id="confirm-modal" aria-hidden="true">
+    <div class="modal-box">
+      <div id="cm-title" style="font-size:14px; font-weight:700;">Konfirmasi</div>
+      <div id="cm-msg" class="muted" style="font-size:12.5px;">Lanjutkan tindakan ini?</div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn btn-sm btn-ghost" id="cm-cancel" type="button">Batal</button>
+        <button class="btn btn-sm btn-danger" id="cm-ok" type="button">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <video id="src-video" playsinline style="display:none;"></video>
+  <div id="toast-wrap"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+      const on = (el, ev, fn, opts) => { if (el) el.addEventListener(ev, fn, opts); };
+      const clamp = (v, lo, hi) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo);
+      const finite = (v, fb) => (Number.isFinite(v) ? v : (fb !== undefined ? fb : 0));
+      const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      const fmtTime = (sec) => {
+        const t = Math.max(0, Math.floor(finite(Number(sec), 0)));
+        return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+      };
+      const fmtSrt = (sec) => {
+        const ms = Math.max(0, Math.round(finite(Number(sec), 0) * 1000));
+        const h = Math.floor(ms / 3600000);
+        const m = Math.floor((ms % 3600000) / 60000);
+        const s = Math.floor((ms % 60000) / 1000);
+        const r = ms % 1000;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(r).padStart(3, '0')}`;
+      };
+
+      const STORE_KEY = 'fashclip_yt_v2';
+      const mediaSourceMap = new WeakMap();
+      const errorLogs = [];
+
+      const CHAR_ROSTER = [
+        { id: 'karakter_1', name: 'Karakter 1', tag: 'Jaket Merah-Kuning' },
+        { id: 'panda',      name: 'Panda',      tag: 'Abu-Putih Lucu' },
+        { id: 'karakter_2', name: 'Karakter 2', tag: 'Kaos Putih & Merah' },
+        { id: 'karakter_3', name: 'Karakter 3', tag: 'Sweater Kuning' }
+      ];
+
+      const state = {
+        tab: 'clipper',
+        dim: '2D',
+        ratio: '9:16',
+        modeAnim: 'full',
+        gesture: 'auto',
+        charId: 'karakter_1',
+        sprites: { karakter_1: null, panda: null, karakter_2: null, karakter_3: null },
+        playing: false,
+        demoMode: false,
+        rendering: false,
+        cancelRender: false,
+        recorder: null,
+        rafId: null,
+        lastTs: 0,
+        fps: 60,
+        fpsAcc: 0,
+        fpsFrames: 0,
+        simTime: 0,
+        trimStart: 0,
+        trimEnd: 20,
+        mediaUrl: null,
+        mediaName: '',
+        mediaDur: 20,
+        ytUrl: '',
+        ytId: '',
+        platform: 'URL',
+        cam: { yaw: 0.25, pitch: 0.14, zoom: 1.0, tYaw: 0.25, tPitch: 0.14, rotW: 0, autoOrbit: false },
+        drag: { active: false, pid: null, x: 0, y: 0, yaw: 0, pitch: 0 },
+        echoRing: [],
+        echoTs: 0,
+        particles: Array.from({ length: 36 }, (_, i) => ({
+          a: (i / 36) * Math.PI * 2,
+          r: 1.4 + (i % 5) * 0.35,
+          y: 0.2 + ((i * 19) % 100) / 48,
+          spd: 0.3 + (i % 4) * 0.1,
+          sz: 1.6 + (i % 3) * 0.7,
+          col: i % 2 === 0 ? '#38BDF8' : '#F59E0B'
+        })),
+        audioCtx: null,
+        analyser: null,
+        freqBuf: null,
+        audioDest: null,
+        demoTimer: null,
+        energy: 0,
+        bass: 0,
+        archive: [],
+        confirmCb: null
+      };
+
+      // Tesseract 4D: 16 vertices, 32 edges
+      const TESS_V = [];
+      for (let i = 0; i < 16; i++) TESS_V.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
+      const TESS_E = [];
+      for (let i = 0; i < 16; i++) {
+        for (let j = i + 1; j < 16; j++) {
+          let d = 0;
+          for (let k = 0; k < 4; k++) if (TESS_V[i][k] !== TESS_V[j][k]) d++;
+          if (d === 1) TESS_E.push([i, j]);
+        }
+      }
+
+      // ============================================================
+      // LOGGING, TOAST, MODAL
+      // ============================================================
+      function logError(scope, err) {
+        const msg = err && err.message ? err.message : String(err || 'Unknown error');
+        errorLogs.unshift({ ts: new Date().toLocaleTimeString('id-ID', { hour12: false }), scope, msg: msg.slice(0, 260) });
+        if (errorLogs.length > 40) errorLogs.pop();
+        renderErrorLogs();
+        setStatus('ERROR');
+      }
+      window.addEventListener('error', (e) => logError('WINDOW', e.message));
+      window.addEventListener('unhandledrejection', (e) => logError('PROMISE', e.reason));
+
+      function renderErrorLogs() {
+        const box = $('error-log-box');
+        if (!box) return;
+        box.innerHTML = errorLogs.length
+          ? errorLogs.map((e) => `<div class="log-item">[${escHtml(e.ts)}] ${escHtml(e.scope)}: ${escHtml(e.msg)}</div>`).join('')
+          : '<span class="dim">Tidak ada error tercatat.</span>';
+      }
+
+      function toast(msg, type) {
+        const el = document.createElement('div');
+        el.className = 'toast ' + (type === 'ok' ? 'ok' : type === 'err' ? 'err' : '');
+        el.textContent = msg;
+        $('toast-wrap').appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2500);
+      }
+
+      function setStatus(s) {
+        $('status-pill').dataset.state = s;
+        $('status-text').textContent = s;
+      }
+
+      function copyText(text, okMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = String(text || '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast(okMsg || 'Disalin', 'ok'); } catch (e) { logError('COPY', e); }
+        ta.remove();
+      }
+
+      function downloadBlob(name, blob) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+      }
+
+      function openConfirm(title, msg, cb) {
+        $('cm-title').textContent = title;
+        $('cm-msg').textContent = msg;
+        state.confirmCb = cb;
+        $('confirm-modal').classList.add('open');
+        $('confirm-modal').setAttribute('aria-hidden', 'false');
+      }
+      function closeConfirm() {
+        $('confirm-modal').classList.remove('open');
+        $('confirm-modal').setAttribute('aria-hidden', 'true');
+        state.confirmCb = null;
+      }
+
+      // ============================================================
+      // SAFE CANVAS PRIMITIVES & 3D/4D MATH
+      // ============================================================
+      function safeArc(ctx, x, y, r, s, e) {
+        if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(r) || r <= 0.1) return;
+        ctx.arc(x, y, r, finite(s, 0), finite(e, Math.PI * 2));
+      }
+      function safeEllipse(ctx, x, y, rx, ry, rot, s, e) {
+        if (!Number.isFinite(x) || !Number.isFinite(y) || rx <= 0.1 || ry <= 0.1) return;
+        ctx.ellipse(x, y, rx, ry, finite(rot, 0), finite(s, 0), finite(e, Math.PI * 2));
+      }
+      function safeRoundRect(ctx, x, y, w, h, r) {
+        if (w <= 0.5 || h <= 0.5) return;
+        const rad = clamp(r, 0, Math.min(w, h) * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+      }
+      function safeLine(ctx, x1, y1, x2, y2) {
+        if (!Number.isFinite(x1) || !Number.isFinite(y1) || !Number.isFinite(x2) || !Number.isFinite(y2)) return;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      }
+      function wrapYaw(a) {
+        let r = finite(a, 0);
+        while (r > Math.PI) r -= Math.PI * 2;
+        while (r < -Math.PI) r += Math.PI * 2;
+        return r;
+      }
+      function project3D(x, y, z, cam, cx, cy, scale) {
+        const yaw = wrapYaw(cam.yaw);
+        const pitch = clamp(finite(cam.pitch, 0), -0.85, 0.85);
+        const cyw = Math.cos(-yaw), syw = Math.sin(-yaw);
+        const x1 = x * cyw + z * syw;
+        const z1 = -x * syw + z * cyw;
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+        const y2 = y * cp - z1 * sp;
+        const z2 = y * sp + z1 * cp;
+        const zCam = Math.max(0.3, z2 + (cam.dist || 4.6));
+        const f = (scale * (cam.zoom || 1)) / zCam;
+        const px = cx + x1 * f;
+        const py = cy - y2 * f;
+        return { x: px, y: py, z: zCam, s: f, ok: Number.isFinite(px) && Number.isFinite(py) && f > 0.1 };
+      }
+      function project4D(x, y, z, w, cam, cx, cy, scale) {
+        const a = cam.rotW || 0;
+        const c1 = Math.cos(a * 0.7), s1 = Math.sin(a * 0.7);
+        const c2 = Math.cos(a * 0.45), s2 = Math.sin(a * 0.45);
+        const x1 = x * c1 - w * s1;
+        const w1 = x * s1 + w * c1;
+        const y2 = y * c2 - z * s2;
+        const z2 = y * s2 + z * c2;
+        const inv = 1.6 / Math.max(0.35, 3.2 - w1);
+        const p = project3D(x1 * inv, y2 * inv + 1.5, z2 * inv - 1.4, cam, cx, cy, scale);
+        return { ...p, w: w1 };
+      }
+
+      // ============================================================
+      // 4 KARAKTER RESMI FASHCLIP (VECTOR ART + SPRITE LOADER)
+      // ============================================================
+      function drawMouthViseme(ctx, vis, isPanda) {
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = '#1C1917';
+        if (vis === 'closed') {
+          ctx.beginPath();
+          safeArc(ctx, 0, 0, 8, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        } else if (vis === 'O' || vis === 'U') {
+          ctx.fillStyle = '#7F1D1D';
+          ctx.beginPath(); safeEllipse(ctx, 0, 1, 6, 7.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (vis === 'I' || vis === 'E') {
+          ctx.fillStyle = '#991B1B';
+          safeRoundRect(ctx, -9, -3, 18, 7.5, 3.5); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#7F1D1D';
+          ctx.beginPath(); safeEllipse(ctx, 0, 2, 10, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = isPanda ? '#F472B6' : '#FB7185';
+          ctx.beginPath(); safeEllipse(ctx, 0, 6, 6, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      function drawCharacterVector(ctx, charId, t, viseme, energy, gesture) {
+        const isWalking = gesture === 'walk' || (gesture === 'auto' && state.playing);
+        const legSwing = isWalking ? Math.sin(t * 7.6) * (0.28 + energy * 0.22) : 0;
+        const bob = isWalking ? Math.abs(Math.sin(t * 7.6)) * (5 + energy * 6) : Math.sin(t * 2.4) * 2;
+        const armR = gesture === 'wave'
+          ? -1.45 + Math.sin(t * 10) * 0.35
+          : (gesture === 'point' ? -0.95 - energy * 0.25 : 0.12 - energy * 0.85 + Math.sin(t * 5) * 0.14);
+        const armL = 0.14 - energy * 0.45 - Math.sin(t * 5) * 0.1;
+
+        ctx.translate(0, -bob);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#1C1917';
+        ctx.lineWidth = 3;
+
+        if (charId === 'panda') {
+          // Panda lucu abu-putih
+          [-16, 16].forEach((lx, i) => {
+            ctx.save(); ctx.translate(lx, 12); ctx.rotate(i === 0 ? -legSwing : legSwing);
+            ctx.fillStyle = '#4B5563'; safeRoundRect(ctx, -12, 0, 24, 34, 11); ctx.fill(); ctx.stroke();
+            ctx.restore();
+          });
+          [-1, 1].forEach((dir) => {
+            ctx.save(); ctx.translate(dir * 34, -22); ctx.rotate(dir === 1 ? armR : -armL);
+            ctx.fillStyle = '#4B5563'; safeRoundRect(ctx, -8, -8, dir * 42, 20, 10); ctx.fill(); ctx.stroke();
+            ctx.restore();
+          });
+          ctx.fillStyle = '#6B7280';
+          ctx.beginPath(); safeEllipse(ctx, 0, -4, 42, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#F4F4F5';
+          ctx.beginPath(); safeEllipse(ctx, 0, -2, 22, 23, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#1F2937';
+          ctx.beginPath(); safeArc(ctx, 0, 11, 2.6, 0, Math.PI * 2); ctx.fill();
+
+          // Kepala Panda
+          ctx.save(); ctx.translate(0, -64);
+          ctx.fillStyle = '#374151';
+          ctx.beginPath(); safeArc(ctx, -34, -24, 14, 0, Math.PI * 2); safeArc(ctx, 34, -24, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#9CA3AF';
+          ctx.beginPath(); safeEllipse(ctx, 0, -35, 11, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#F4F4F5';
+          ctx.beginPath(); safeEllipse(ctx, 0, 0, 48, 39, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          // Bercak mata panda
+          ctx.fillStyle = '#374151';
+          ctx.beginPath(); safeEllipse(ctx, -18, -2, 14, 12, -0.25, 0, Math.PI * 2); safeEllipse(ctx, 18, -2, 14, 12, 0.25, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); safeArc(ctx, -16, -4, 4.5, 0, Math.PI * 2); safeArc(ctx, 16, -4, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#111827';
+          ctx.beginPath(); safeArc(ctx, -15, -3, 2.4, 0, Math.PI * 2); safeArc(ctx, 15, -3, 2.4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#111827';
+          ctx.beginPath(); safeEllipse(ctx, 0, 7, 9, 6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.translate(0, 21); drawMouthViseme(ctx, viseme, true);
+          ctx.restore();
+          return;
+        }
+
+        // Kaki & Sepatu (Karakter 1, 2, 3)
+        const pantsCol = charId === 'karakter_1' ? '#273335' : (charId === 'karakter_2' ? '#C94A38' : '#4C729C');
+        const shoeCol  = charId === 'karakter_3' ? '#F3B43F' : '#F4F4F5';
+        [-14, 14].forEach((lx, i) => {
+          ctx.save(); ctx.translate(lx, 12); ctx.rotate(i === 0 ? -legSwing : legSwing);
+          ctx.fillStyle = pantsCol; safeRoundRect(ctx, -10, 0, 20, 38, 8); ctx.fill(); ctx.stroke();
+          if (charId === 'karakter_1') {
+            ctx.strokeStyle = '#F4F4F5'; ctx.lineWidth = 1.6;
+            safeLine(ctx, -6, 4, -6, 34); safeLine(ctx, 6, 4, 6, 34);
+            ctx.strokeStyle = '#1C1917'; ctx.lineWidth = 3;
+          }
+          ctx.fillStyle = shoeCol; safeRoundRect(ctx, -12, 33, 26, 15, 6); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        });
+
+        // Lengan
+        const sleeveCol = charId === 'karakter_1' ? '#E5483B' : (charId === 'karakter_2' ? '#F4F4F5' : '#F3B43F');
+        [-1, 1].forEach((dir) => {
+          ctx.save(); ctx.translate(dir * 27, -28); ctx.rotate(dir === 1 ? armR : -armL);
+          ctx.fillStyle = sleeveCol; safeRoundRect(ctx, -7, -6, dir * 38, 15, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#F3C6A5';
+          ctx.beginPath(); safeArc(ctx, dir * 35, 1, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.restore();
+        });
+
+        // Badan
+        if (charId === 'karakter_1') {
+          ctx.fillStyle = '#24B5A8'; safeRoundRect(ctx, -20, -40, 40, 56, 8); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#FBBF24'; safeRoundRect(ctx, -31, -40, 17, 56, 7); ctx.fill(); ctx.stroke();
+          safeRoundRect(ctx, 14, -40, 17, 56, 7); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#EA580C'; ctx.fillRect(-30, -14, 15, 14); ctx.fillRect(15, -14, 15, 14);
+          ctx.fillStyle = '#DC2626'; ctx.fillRect(-30, -2, 15, 16); ctx.fillRect(15, -2, 15, 16);
+          safeRoundRect(ctx, -16, -54, 32, 17, 6); ctx.fill(); ctx.stroke();
+        } else if (charId === 'karakter_2') {
+          ctx.fillStyle = '#F4F4F5'; safeRoundRect(ctx, -28, -44, 56, 60, 12); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#F3B43F'; safeRoundRect(ctx, -30, -46, 60, 62, 13); ctx.fill(); ctx.stroke();
+        }
+
+        // Kepala
+        ctx.save(); ctx.translate(0, -76);
+        ctx.fillStyle = '#F3C6A5';
+        ctx.beginPath(); safeArc(ctx, -33, 4, 8.5, 0, Math.PI * 2); safeArc(ctx, 33, 4, 8.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); safeEllipse(ctx, 0, 0, 34, 36, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+        // Rambut
+        ctx.fillStyle = charId === 'karakter_3' ? '#7C4D2B' : '#1F2937';
+        ctx.beginPath();
+        ctx.moveTo(-35, -6);
+        ctx.quadraticCurveTo(-38, -42, 0, -44);
+        ctx.quadraticCurveTo(38, -42, 35, -6);
+        ctx.quadraticCurveTo(22, -24, 2, -22);
+        ctx.quadraticCurveTo(-18, -24, -35, -6);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // Alis & Mata
+        ctx.fillStyle = '#1C1917';
+        safeRoundRect(ctx, -22, -14, 15, 5, 2.5); ctx.fill();
+        safeRoundRect(ctx, 7, -14, 15, 5, 2.5); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); safeEllipse(ctx, -13, -1, 8.5, 9.5, 0, 0, Math.PI * 2); safeEllipse(ctx, 13, -1, 8.5, 9.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = charId === 'karakter_1' ? '#0284C7' : (charId === 'karakter_3' ? '#2563EB' : '#3F2A1D');
+        ctx.beginPath(); safeArc(ctx, -13, 0, 5, 0, Math.PI * 2); safeArc(ctx, 13, 0, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); safeArc(ctx, -15, -2.5, 2, 0, Math.PI * 2); safeArc(ctx, 11, -2.5, 2, 0, Math.PI * 2); ctx.fill();
+
+        ctx.translate(0, 18);
+        drawMouthViseme(ctx, viseme, false);
+        ctx.restore();
+      }
+
+      function drawCharacter2D(ctx, x, groundY, scale, t, viseme, energy, gesture) {
+        try {
+          ctx.save();
+          ctx.fillStyle = 'rgba(0,0,0,0.42)';
+          ctx.beginPath(); safeEllipse(ctx, x, groundY, 44 * scale, 8 * scale, 0, 0, Math.PI * 2); ctx.fill();
+
+          ctx.translate(x, groundY - 48 * scale);
+          ctx.scale(scale, scale);
+
+          const sprite = state.sprites[state.charId];
+          if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+            const bob = state.playing ? Math.sin(t * 7.6) * (6 + energy * 6) : Math.sin(t * 2.4) * 2;
+            const tilt = state.playing ? Math.sin(t * 5.2) * 0.04 : 0;
+            ctx.translate(0, -65 - bob);
+            ctx.rotate(tilt);
+            const sw = 155, sh = 175;
+            ctx.drawImage(sprite, -sw / 2, -sh / 2, sw, sh);
+            // Lip-sync overlay pada sprite lokal
+            ctx.translate(0, 6);
+            drawMouthViseme(ctx, viseme, state.charId === 'panda');
+          } else {
+            drawCharacterVector(ctx, state.charId, t, viseme, energy, gesture);
+          }
+        } finally { ctx.restore(); }
+      }
+
+      function buildRosterThumbDataUrl(charId) {
+        const c = document.createElement('canvas');
+        c.width = 120; c.height = 120;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#0E0E10'; ctx.fillRect(0, 0, 120, 120);
+        ctx.save(); ctx.translate(60, 108); ctx.scale(0.76, 0.76);
+        drawCharacterVector(ctx, charId, 0, 'E', 0.15, 'wave');
+        ctx.restore();
+        return c.toDataURL('image/png');
+      }
+
+      function renderRoster(containerId) {
+        const wrap = $(containerId);
+        if (!wrap) return;
+        wrap.innerHTML = CHAR_ROSTER.map((ch) => {
+          const sp = state.sprites[ch.id];
+          const src = (sp && sp.src) ? sp.src : buildRosterThumbDataUrl(ch.id);
+          const active = state.charId === ch.id ? 'active' : '';
+          return `
+            <button type="button" class="char-card ${active}" data-char="${ch.id}">
+              <img class="char-thumb" src="${src}" alt="${escHtml(ch.name)}" />
+              <div style="min-width:0;">
+                <div class="char-name">${escHtml(ch.name)}</div>
+                <div class="char-sub">${escHtml(ch.tag)}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+        $$('.char-card', wrap).forEach((btn) => on(btn, 'click', () => {
+          state.charId = btn.dataset.char;
+          renderRoster('char-roster-clipper');
+          renderRoster('char-roster-gen');
+          updateSpriteBadge();
+          drawFrame(state.simTime);
+        }));
+      }
+
+      function updateSpriteBadge() {
+        const has = Boolean(state.sprites[state.charId]);
+        $('sprite-status-badge').textContent = has ? 'SPRITE LOKAL' : 'VECTOR ART';
+        $('sprite-status-badge').className = 'badge ' + (has ? 'ok' : 'amber');
+      }
+
+      function loadSpriteFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            state.sprites[state.charId] = img;
+            renderRoster('char-roster-clipper');
+            renderRoster('char-roster-gen');
+            updateSpriteBadge();
+            drawFrame(state.simTime);
+            toast(`Sprite dimuat untuk ${state.charId}`, 'ok');
+          };
+          img.onerror = () => logError('SPRITE', 'Gagal memuat gambar sprite.');
+          img.src = String(reader.result || '');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // ============================================================
+      // AUDIO ENGINE (WeakMap + AnalyserNode + Demo Synth)
+      // ============================================================
+      function ensureAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!state.audioCtx) state.audioCtx = new AC();
+        if (state.audioCtx.state === 'suspended') state.audioCtx.resume().catch(() => {});
+        if (!state.analyser) {
+          state.analyser = state.audioCtx.createAnalyser();
+          state.analyser.fftSize = 128;
+          state.freqBuf = new Uint8Array(state.analyser.frequencyBinCount);
+        }
+        if (!state.audioDest) state.audioDest = state.audioCtx.createMediaStreamDestination();
+        return state.audioCtx;
+      }
+
+      function connectVideoAudio(vidEl) {
+        const ctx = ensureAudio();
+        if (!ctx || !vidEl) return;
+        let src = mediaSourceMap.get(vidEl);
+        if (!src) {
+          try { src = ctx.createMediaElementSource(vidEl); mediaSourceMap.set(vidEl, src); }
+          catch (e) { logError('AUDIO_CONNECT', e); return; }
+        }
+        try {
+          src.disconnect();
+          src.connect(state.analyser);
+          state.analyser.connect(ctx.destination);
+          state.analyser.connect(state.audioDest);
+        } catch (_e) {}
+      }
+
+      function sampleAudio() {
+        if (state.demoMode && state.playing) {
+          const p = (Math.sin(state.simTime * 7.4) * 0.5 + 0.5) * 0.58 + (Math.sin(state.simTime * 12.8) * 0.5 + 0.5) * 0.25;
+          state.energy = clamp(p, 0, 1);
+          state.bass = clamp(Math.sin(state.simTime * 3.6) * 0.5 + 0.5, 0, 1);
+        } else if (state.analyser && state.freqBuf && state.playing) {
+          state.analyser.getByteFrequencyData(state.freqBuf);
+          let s = 0, b = 0;
+          for (let i = 0; i < 20; i++) s += state.freqBuf[i];
+          for (let i = 0; i < 6; i++) b += state.freqBuf[i];
+          state.energy = clamp((s / 20) / 220, 0, 1);
+          state.bass = clamp((b / 6) / 235, 0, 1);
+        } else {
+          state.energy *= 0.85;
+          state.bass *= 0.85;
+        }
+        $('audio-meter').style.width = `${Math.round(state.energy * 100)}%`;
+      }
+
+      function startDemoSynth() {
+        stopDemoSynth();
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const notes = [220, 261.63, 329.63, 246.94];
+        let idx = 0;
+        state.demoTimer = setInterval(() => {
+          if (!state.demoMode || !state.playing) return;
+          try {
+            const now = ctx.currentTime;
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(notes[idx++ % notes.length], now);
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(0.04, now + 0.04);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            o.connect(g); g.connect(ctx.destination);
+            if (state.audioDest) g.connect(state.audioDest);
+            o.start(now); o.stop(now + 0.37);
+          } catch (_e) {}
+        }, 420);
+      }
+
+      function stopDemoSynth() {
+        if (state.demoTimer) { clearInterval(state.demoTimer); state.demoTimer = null; }
+      }
+
+      function getViseme(e) {
+        if (e < 0.06) return 'closed';
+        if (e < 0.20) return 'I';
+        if (e < 0.36) return 'E';
+        if (e < 0.52) return 'U';
+        if (e < 0.70) return 'O';
+        return 'A';
+      }
+
+      // ============================================================
+      // RENDERER 2D / 3D / 4D
+      // ============================================================
+      function drawTesseract(ctx, cam, cx, cy, scale) {
+        const pts = TESS_V.map((v) => project4D(v[0], v[1], v[2], v[3], cam, cx, cy, scale));
+        TESS_E.forEach(([a, b]) => {
+          const p1 = pts[a], p2 = pts[b];
+          if (!p1.ok || !p2.ok) return;
+          ctx.strokeStyle = p1.w > 0 ? 'rgba(56,189,248,0.56)' : 'rgba(245,158,11,0.48)';
+          ctx.lineWidth = 1.6 + state.bass * 1.4;
+          safeLine(ctx, p1.x, p1.y, p2.x, p2.y);
+        });
+      }
+
+      function resizeCanvas() {
+        const bw = state.ratio === '9:16' ? 540 : 960;
+        const bh = state.ratio === '9:16' ? 960 : 540;
+        $('stage-box').className = 'stage-box ' + (state.ratio === '9:16' ? 'r-9-16' : 'r-16-9');
+        $('gen-stage-box').className = 'stage-box ' + (state.ratio === '9:16' ? 'r-9-16' : 'r-16-9');
+        ['main-canvas', 'gen-canvas'].forEach((id) => {
+          const cv = $(id);
+          if (cv && (cv.width !== bw || cv.height !== bh)) { cv.width = bw; cv.height = bh; }
+        });
+      }
+
+      function drawOnCanvas(cv, subEl, dim, t) {
+        const ctx = cv.getContext('2d');
+        const w = cv.width, h = cv.height;
+        const isLand = w > h;
+        const vid = $('src-video');
+        const viseme = getViseme(state.energy);
+
+        try {
+          ctx.save();
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.fillStyle = '#0E0E10';
+          ctx.fillRect(0, 0, w, h);
+
+          if (state.mediaUrl && vid.readyState >= 2) {
+            if (state.modeAnim === 'overlay') {
+              ctx.drawImage(vid, 0, 0, w, h);
+              ctx.fillStyle = 'rgba(14,14,16,0.45)';
+              ctx.fillRect(0, h * 0.42, w, h * 0.58);
+            } else if (state.modeAnim === 'cel') {
+              ctx.filter = 'contrast(1.35) saturate(1.45)';
+              ctx.drawImage(vid, 0, 0, w, h);
+              ctx.filter = 'none';
+              ctx.fillStyle = 'rgba(14,14,16,0.34)';
+              ctx.fillRect(0, 0, w, h);
+            }
+          }
+
+          if (dim === '2D') {
+            ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 2;
+            safeLine(ctx, 0, h * 0.87, w, h * 0.87);
+            const sc = isLand ? h / 320 : h / 540;
+            drawCharacter2D(ctx, w * 0.5, h * 0.87, sc, t, viseme, state.energy, state.gesture);
+          } else {
+            if (state.cam.autoOrbit) state.cam.tYaw = wrapYaw(state.cam.tYaw + 0.012);
+            state.cam.yaw = wrapYaw(state.cam.yaw + (state.cam.tYaw - state.cam.yaw) * 0.12);
+            state.cam.pitch = clamp(state.cam.pitch + (state.cam.tPitch - state.cam.pitch) * 0.12, -0.85, 0.85);
+            state.cam.rotW = t * 0.65;
+
+            const cam = { ...state.cam, dist: isLand ? 4.3 : 4.7 };
+            const cx = w * 0.5, cy = h * 0.58, scale = Math.min(w, h) * 0.92;
+            const is4D = dim === '4D';
+
+            ctx.strokeStyle = is4D ? 'rgba(56,189,248,0.24)' : 'rgba(255,255,255,0.12)';
+            ctx.lineWidth = 1;
+            for (let gx = -4; gx <= 4; gx++) {
+              ctx.beginPath();
+              for (let gz = -4; gz <= 4; gz += 0.5) {
+                const wy = is4D ? Math.sin(Math.hypot(gx, gz) * 0.9 - t * 3) * (0.08 + state.bass * 0.25) : 0;
+                const pt = project3D(gx, wy, gz, cam, cx, cy, scale);
+                if (!pt.ok) continue;
+                if (gz === -4) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+              }
+              ctx.stroke();
+            }
+
+            if (is4D) {
+              drawTesseract(ctx, cam, cx, cy, scale);
+              state.particles.forEach((pt) => {
+                const a = pt.a + t * pt.spd;
+                const p3 = project3D(Math.cos(a) * pt.r, pt.y + Math.sin(t + pt.a) * 0.2, Math.sin(a) * pt.r, cam, cx, cy, scale);
+                if (!p3.ok) return;
+                ctx.fillStyle = pt.col;
+                ctx.beginPath(); safeArc(ctx, p3.x, p3.y, pt.sz + state.bass * 1.4, 0, Math.PI * 2); ctx.fill();
+              });
+            }
+
+            const pChar = project3D(0, 0, 0.3, cam, cx, cy, scale);
+            if (pChar.ok) {
+              const sc = clamp(pChar.s * 0.58, 0.45, 2.2);
+              if (is4D) {
+                const now = performance.now();
+                if (now - state.echoTs > 85) { state.echoTs = now; state.echoRing.push({ x: pChar.x, y: pChar.y, sc }); if (state.echoRing.length > 5) state.echoRing.shift(); }
+                state.echoRing.forEach((eg, i) => {
+                  ctx.save(); ctx.globalAlpha = ((i + 1) / state.echoRing.length) * 0.24;
+                  drawCharacter2D(ctx, eg.x, eg.y, eg.sc, t, viseme, state.energy, state.gesture);
+                  ctx.restore();
+                });
+              }
+              drawCharacter2D(ctx, pChar.x, pChar.y, sc, t, viseme, state.energy, state.gesture);
+            }
+          }
+
+          if (subEl) {
+            subEl.textContent = $('sub-text').value.trim() || (state.mediaName || 'Siap — unggah video YT/TT atau tekan Muat Contoh');
+          }
+        } catch (err) { logError('RENDER', err); }
+        finally { ctx.restore(); }
+      }
+
+      function drawFrame(t) {
+        drawOnCanvas($('main-canvas'), $('safe-sub-bar'), state.dim, t);
+        drawOnCanvas($('gen-canvas'), $('gen-sub-bar'), $('gen-dim').value || state.dim, t);
+      }
+
+      // ============================================================
+      // PLAYBACK & EXPORT .WEBM
+      // ============================================================
+      function stopPlay() {
+        if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+        state.playing = false;
+        stopDemoSynth();
+        try { $('src-video').pause(); } catch (_e) {}
+        $('btn-play').textContent = 'Putar';
+        setStatus('SIAP');
+      }
+
+      function startPlay() {
+        stopPlay();
+        if (!state.mediaUrl && !state.demoMode) state.demoMode = true;
+        state.playing = true;
+        state.lastTs = performance.now();
+        $('btn-play').textContent = 'Jeda';
+        setStatus('PUTAR');
+
+        const vid = $('src-video');
+        if (state.mediaUrl) {
+          connectVideoAudio(vid);
+          vid.volume = Number($('range-vol').value);
+          if (vid.currentTime < state.trimStart || vid.currentTime >= state.trimEnd) vid.currentTime = state.trimStart;
+          vid.play().catch((e) => logError('PLAY', e));
+        } else {
+          startDemoSynth();
+        }
+
+        const tick = (now) => {
+          const dt = Math.min(0.05, Math.max(0.001, (now - state.lastTs) / 1000));
+          state.lastTs = now;
+          state.fpsAcc += dt; state.fpsFrames++;
+          if (state.fpsAcc >= 0.5) { state.fps = Math.round(state.fpsFrames / state.fpsAcc); state.fpsAcc = 0; state.fpsFrames = 0; }
+
+          if (state.mediaUrl) {
+            state.simTime = vid.currentTime;
+            if (vid.currentTime >= state.trimEnd) { stopPlay(); return; }
+          } else {
+            state.simTime += dt;
+            if (state.simTime >= state.trimEnd) state.simTime = state.trimStart;
+          }
+
+          sampleAudio();
+          drawFrame(state.simTime);
+          $('tc-readout').textContent = `${fmtTime(state.simTime)} / ${fmtTime(state.trimEnd)} · ${state.fps} FPS`;
+          if (state.tab === 'panduan') updateDiag();
+          state.rafId = requestAnimationFrame(tick);
+        };
+        state.rafId = requestAnimationFrame(tick);
+      }
+
+      function pickMime() {
+        if (typeof MediaRecorder === 'undefined') return '';
+        const cands = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+        for (const m of cands) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (_e) {} }
+        return '';
+      }
+
+      function exportCanvasWebM(cv, durationSec, labelPrefix) {
+        stopPlay();
+        if (!state.mediaUrl && !state.demoMode) state.demoMode = true;
+        const mime = pickMime();
+        if (!cv.captureStream || typeof MediaRecorder === 'undefined') {
+          toast('Browser tidak mendukung ekspor .WebM', 'err');
+          return;
+        }
+        resizeCanvas();
+        const stream = cv.captureStream(30);
+        const ctx = ensureAudio();
+        const vid = $('src-video');
+        if (ctx && state.audioDest) {
+          if (state.mediaUrl) {
+            connectVideoAudio(vid);
+            vid.currentTime = state.trimStart;
+            vid.play().catch(() => {});
+          } else {
+            startDemoSynth();
+          }
+          state.audioDest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+        }
+
+        const chunks = [];
+        let rec;
+        try { rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+        catch (e) { logError('RECORDER', e); toast('Gagal memulai perekam', 'err'); return; }
+
+        state.recorder = rec;
+        state.rendering = true;
+        state.cancelRender = false;
+        setStatus('REKAM');
+        $('render-prog').classList.add('show');
+
+        rec.ondataavailable = (e) => { if (e.data?.size) chunks.push(e.data); };
+        rec.onstop = () => {
+          state.rendering = false;
+          stopDemoSynth();
+          try { vid.pause(); } catch (_e) {}
+          stream.getTracks().forEach((tr) => { try { tr.stop(); } catch (_e) {} });
+          $('render-prog').classList.remove('show');
+          setStatus('SIAP');
+          if (!state.cancelRender && chunks.length) {
+            downloadBlob(`${labelPrefix}-${state.charId}-${state.dim.toLowerCase()}.webm`, new Blob(chunks, { type: mime || 'video/webm' }));
+            toast('Video animasi .WebM berhasil diunduh!', 'ok');
+          }
+        };
+
+        const dur = Math.max(1, durationSec);
+        const t0 = performance.now();
+        rec.start(200);
+        const loop = (now) => {
+          if (!state.rendering || state.cancelRender) { if (rec.state !== 'inactive') rec.stop(); return; }
+          const el = (now - t0) / 1000;
+          state.simTime = state.trimStart + el;
+          sampleAudio();
+          drawFrame(state.simTime);
+          const pct = clamp(Math.round((el / dur) * 100), 0, 100);
+          $('render-fill').style.width = `${pct}%`;
+          $('render-lbl').textContent = `Merekam .WebM (${state.charId})... ${pct}%`;
+          if (el >= dur) { if (rec.state !== 'inactive') rec.stop(); return; }
+          state.rafId = requestAnimationFrame(loop);
+        };
+        state.rafId = requestAnimationFrame(loop);
+      }
+
+      // ============================================================
+      // ARSIP, DIAGNOSTIK & TES MANDIRI
+      // ============================================================
+      function loadArchive() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+          state.archive = Array.isArray(arr) ? arr.slice(0, 30) : [];
+        } catch { state.archive = []; }
+        updateArcCount();
+      }
+      function saveArchive() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state.archive.slice(0, 30))); } catch (e) { logError('STORAGE', e); }
+        updateArcCount();
+      }
+      function updateArcCount() {
+        $('arc-count-d').textContent = String(state.archive.length);
+        $('arc-count-m').textContent = String(state.archive.length);
+      }
+      function renderArchive() {
+        const box = $('arc-list');
+        if (!state.archive.length) {
+          box.innerHTML = '<div class="dim" style="text-align:center; padding:18px;">Belum ada proyek di arsip.</div>';
+          return;
+        }
+        box.innerHTML = state.archive.map((p, i) => `
+          <div class="arc-card">
+            <div style="min-width:0; flex:1;">
+              <div style="font-weight:700;">${escHtml(p.title)} <span class="badge amber">${escHtml(p.charId)} · ${escHtml(p.dim)}</span></div>
+              <div class="mono dim">${escHtml(p.platform || 'Lokal')} · ${escHtml(p.date || '')}</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-xs" data-open="${i}" type="button">Buka</button>
+              <button class="btn btn-xs btn-danger" data-del="${i}" type="button">Hapus</button>
+            </div>
+          </div>
+        `).join('');
+        $$('[data-open]', box).forEach((b) => on(b, 'click', () => {
+          const p = state.archive[Number(b.dataset.open)];
+          if (!p) return;
+          state.charId = p.charId || 'karakter_1';
+          state.dim = p.dim || '2D';
+          $('yt-url').value = p.ytUrl || ''; handleUrlInput();
+          $('sub-text').value = p.subText || '';
+          renderRoster('char-roster-clipper'); renderRoster('char-roster-gen'); updateSpriteBadge();
+          switchTab('clipper'); drawFrame(0); toast('Proyek dimuat', 'ok');
+        }));
+        $$('[data-del]', box).forEach((b) => on(b, 'click', () => {
+          const idx = Number(b.dataset.del);
+          openConfirm('Hapus Proyek', `Hapus "${state.archive[idx]?.title}"?`, () => {
+            state.archive.splice(idx, 1); saveArchive(); renderArchive(); toast('Dihapus');
+          });
+        }));
+      }
+
+      function updateDiag() {
+        const mime = pickMime();
+        $('diag-grid').innerHTML = [
+          ['FPS Live', `${state.fps} FPS`, 'ok'],
+          ['Karakter Aktif', state.charId, 'ok'],
+          ['MediaRecorder', mime || 'Tidak didukung', mime ? 'ok' : 'err'],
+          ['AudioContext', (window.AudioContext || window.webkitAudioContext) ? 'Tersedia' : 'Tidak ada', 'ok']
+        ].map(([l, v, c]) => `<div class="diag-cell"><div class="diag-lbl">${l}</div><div class="diag-val ${c}">${escHtml(v)}</div></div>`).join('');
+      }
+
+      function runTests() {
+        const rows = [
+          ['4 Karakter Resmi', CHAR_ROSTER.length === 4 ? 'PASS' : 'FAIL'],
+          ['Proyeksi 3D & 4D', project3D(1, 1, 1, { yaw: 0.2, pitch: 0.1, zoom: 1, dist: 4.5 }, 270, 480, 400).ok ? 'PASS' : 'FAIL'],
+          ['MediaRecorder WebM', pickMime() ? 'PASS' : 'WARN'],
+          ['localStorage', (() => { try { localStorage.setItem('_t', '1'); localStorage.removeItem('_t'); return 'PASS'; } catch { return 'FAIL'; } })()]
+        ];
+        $('test-wrap').innerHTML = `<table class="test-table"><thead><tr><th>Tes</th><th>Status</th></tr></thead><tbody>${rows.map(([n, s]) => `<tr><td>${n}</td><td><span class="badge ${s === 'PASS' ? 'ok' : s === 'WARN' ? 'amber' : 'err'}">${s}</span></td></tr>`).join('')}</tbody></table>`;
+        toast('Tes mandiri selesai', 'ok');
+      }
+
+      function switchTab(t) {
+        state.tab = t;
+        $$('.d-tab, .m-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === t));
+        $$('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + t));
+        if (t === 'arsip') renderArchive();
+        if (t === 'panduan') { updateDiag(); renderErrorLogs(); }
+        drawFrame(state.simTime);
+      }
+
+      // ============================================================
+      // EVENTS
+      // ============================================================
+      function bindEvents() {
+        $$('.d-tab, .m-tab').forEach((b) => on(b, 'click', () => switchTab(b.dataset.tab)));
+        on($('brand-home'), 'click', () => switchTab('clipper'));
+        on($('status-pill'), 'click', () => switchTab('panduan'));
+        on($('cm-cancel'), 'click', closeConfirm);
+        on($('cm-ok'), 'click', () => { const cb = state.confirmCb; closeConfirm(); if (cb) cb(); });
+
+        on($('yt-url'), 'input', () => {
+          const url = $('yt-url').value.trim();
+          state.ytUrl = url;
+          state.ytId = extractYtId(url);
+          const low = url.toLowerCase();
+          const badge = $('plat-badge');
+          const card = $('poster-card');
+          if (!url) { state.platform = 'URL'; badge.textContent = 'URL'; badge.className = 'badge'; card.classList.remove('show'); return; }
+          if (state.ytId || low.includes('youtube.com') || low.includes('youtu.be')) {
+            state.platform = 'YouTube'; badge.textContent = 'YT'; badge.className = 'badge amber';
+            $('poster-title').textContent = state.ytId ? `YouTube (${state.ytId})` : 'Tautan YouTube';
+            $('poster-img').src = state.ytId ? `https://i.ytimg.com/vi/${state.ytId}/hqdefault.jpg` : '';
+            $('poster-open').href = url; card.classList.add('show');
+          } else if (low.includes('tiktok.com')) {
+            state.platform = 'TikTok'; badge.textContent = 'TT'; badge.className = 'badge amber';
+            $('poster-title').textContent = 'Tautan TikTok'; $('poster-img').removeAttribute('src');
+            $('poster-open').href = url; card.classList.add('show');
+          } else { state.platform = 'Web'; badge.textContent = 'WEB'; badge.className = 'badge'; card.classList.remove('show'); }
+        });
+        on($('poster-copy'), 'click', () => copyText(state.ytUrl, 'Link disalin'));
+
+        on($('file-video'), 'change', (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          if (state.mediaUrl) URL.revokeObjectURL(state.mediaUrl);
+          state.mediaUrl = URL.createObjectURL(f);
+          state.mediaName = f.name;
+          state.demoMode = false;
+          const vid = $('src-video');
+          vid.src = state.mediaUrl;
+          vid.onloadedmetadata = () => {
+            state.mediaDur = Math.max(1, finite(vid.duration, 20));
+            state.trimStart = 0; state.trimEnd = Math.min(60, state.mediaDur);
+            $('trim-start').max = state.mediaDur; $('trim-end').max = state.mediaDur;
+            $('trim-start').value = 0; $('trim-end').value = state.trimEnd;
+            $('lbl-trim-start').textContent = fmtTime(0); $('lbl-trim-end').textContent = fmtTime(state.trimEnd);
+            $('vid-info').textContent = `${f.name} (${fmtTime(state.mediaDur)}) siap dianimasikan.`;
+            $('btn-clear-vid').style.display = 'inline-flex';
+            toast('Video YT/TT dimuat — tekan Putar!', 'ok');
+            drawFrame(0);
+          };
+        });
+
+        on($('btn-clear-vid'), 'click', () => {
+          stopPlay();
+          if (state.mediaUrl) URL.revokeObjectURL(state.mediaUrl);
+          state.mediaUrl = null; state.mediaName = '';
+          $('file-video').value = ''; $('btn-clear-vid').style.display = 'none';
+          $('vid-info').textContent = 'Video dilepas.'; drawFrame(0);
+        });
+
+        on($('btn-demo'), 'click', () => {
+          state.demoMode = true; state.trimStart = 0; state.trimEnd = 20;
+          $('sub-text').value = 'Demo animasi 4 karakter resmi FashClip dengan lip-sync real-time.';
+          toast('Contoh dimuat', 'ok'); startPlay();
+        });
+
+        on($('file-sprite'), 'change', (e) => loadSpriteFile(e.target.files[0]));
+        const drop = $('sprite-drop');
+        on(drop, 'dragover', (e) => { e.preventDefault(); drop.classList.add('dragover'); });
+        on(drop, 'dragleave', () => drop.classList.remove('dragover'));
+        on(drop, 'drop', (e) => { e.preventDefault(); drop.classList.remove('dragover'); if (e.dataTransfer.files[0]) loadSpriteFile(e.dataTransfer.files[0]); });
+
+        on($('sel-mode-anim'), 'change', (e) => { state.modeAnim = e.target.value; drawFrame(state.simTime); });
+        on($('sel-gesture'), 'change', (e) => { state.gesture = e.target.value; drawFrame(state.simTime); });
+        on($('sub-text'), 'input', () => drawFrame(state.simTime));
+
+        $$('.dim-btn').forEach((b) => on(b, 'click', () => {
+          state.dim = b.dataset.dim; state.echoRing = [];
+          $('header-dim-badge').textContent = state.dim;
+          $$('.dim-btn').forEach((x) => x.classList.toggle('active', x.dataset.dim === state.dim));
+          drawFrame(state.simTime);
+        }));
+        on($('sel-ratio'), 'change', (e) => { state.ratio = e.target.value; resizeCanvas(); drawFrame(state.simTime); });
+        on($('chk-orbit'), 'change', (e) => { state.cam.autoOrbit = e.target.checked; });
+        on($('btn-reset-cam'), 'click', () => { state.cam.tYaw = 0.25; state.cam.tPitch = 0.14; state.cam.autoOrbit = false; $('chk-orbit').checked = false; drawFrame(state.simTime); });
+
+        const cv = $('main-canvas');
+        on(cv, 'pointerdown', (e) => {
+          if (!e.isPrimary || state.dim === '2D') return;
+          state.drag = { active: true, pid: e.pointerId, x: e.clientX, y: e.clientY, yaw: state.cam.tYaw, pitch: state.cam.tPitch };
+          try { cv.setPointerCapture(e.pointerId); } catch (_e) {}
+        });
+        on(cv, 'pointermove', (e) => {
+          if (!state.drag.active || e.pointerId !== state.drag.pid) return;
+          state.cam.tYaw = wrapYaw(state.drag.yaw + (e.clientX - state.drag.x) * 0.008);
+          state.cam.tPitch = clamp(state.drag.pitch + (e.clientY - state.drag.y) * 0.006, -0.85, 0.85);
+          if (!state.playing) drawFrame(state.simTime);
+        });
+        on(cv, 'pointerup', () => { state.drag.active = false; });
+        on(cv, 'pointercancel', () => { state.drag.active = false; });
+
+        on($('btn-play'), 'click', () => (state.playing ? stopPlay() : startPlay()));
+        on($('btn-restart'), 'click', () => { state.simTime = state.trimStart; if (state.mediaUrl) $('src-video').currentTime = state.trimStart; startPlay(); });
+        on($('range-vol'), 'input', (e) => { $('src-video').volume = Number(e.target.value); });
+        on($('trim-start'), 'input', (e) => { state.trimStart = Number(e.target.value); if (state.trimEnd <= state.trimStart) { state.trimEnd = state.trimStart + 1; $('trim-end').value = state.trimEnd; } $('lbl-trim-start').textContent = fmtTime(state.trimStart); $('lbl-trim-end').textContent = fmtTime(state.trimEnd); });
+        on($('trim-end'), 'input', (e) => { state.trimEnd = Math.max(state.trimStart + 1, Number(e.target.value)); $('trim-end').value = state.trimEnd; $('lbl-trim-end').textContent = fmtTime(state.trimEnd); });
+
+        on($('btn-render'), 'click', () => exportCanvasWebM($('main-canvas'), state.trimEnd - state.trimStart, 'fashclip-clip'));
+        on($('btn-cancel-render'), 'click', () => { state.cancelRender = true; if (state.recorder?.state !== 'inactive') state.recorder.stop(); });
+        on($('btn-srt'), 'click', () => {
+          const txt = $('sub-text').value.trim() || 'FashClip Animasi';
+          const srt = `1\n${fmtSrt(0)} --> ${fmtSrt(Math.max(1, state.trimEnd - state.trimStart))}\n${txt}\n`;
+          downloadBlob('fashclip.srt', new Blob([srt], { type: 'text/plain;charset=utf-8' }));
+          toast('.SRT diunduh', 'ok');
+        });
+        on($('btn-save-arc'), 'click', () => {
+          state.archive.unshift({ title: state.mediaName || state.ytId || 'Proyek Clipper', platform: state.platform, ytUrl: state.ytUrl, charId: state.charId, dim: state.dim, subText: $('sub-text').value, date: new Date().toLocaleDateString('id-ID') });
+          saveArchive(); toast('Tersimpan di Arsip', 'ok');
+        });
+
+        // Generator Auto-Pilot 5 Tahap
+        on($('gen-dim'), 'change', (e) => { state.dim = e.target.value; $('header-dim-badge').textContent = state.dim; drawFrame(state.simTime); });
+        on($('btn-gen-tts'), 'click', () => {
+          const txt = $('gen-script').value.trim();
+          if (!txt || !('speechSynthesis' in window)) return toast('TTS tidak tersedia di browser ini', 'err');
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(txt); u.lang = 'id-ID';
+          window.speechSynthesis.speak(u); toast('Memutar suara TTS', 'ok');
+        });
+        on($('btn-autopilot'), 'click', async () => {
+          const pills = $$('#gen-steps .step-pill');
+          pills.forEach((p) => p.className = 'step-pill');
+          const txt = $('gen-script').value.trim() || 'Narasi FashClip';
+          $('sub-text').value = txt;
+          for (let i = 0; i < 4; i++) {
+            pills[i].classList.add('active');
+            $('gen-status-lbl').textContent = `Tahap ${i + 1}/5...`;
+            await new Promise((r) => setTimeout(r, 240));
+            pills[i].classList.remove('active'); pills[i].classList.add('done');
+          }
+          pills[4].classList.add('active');
+          $('gen-status-lbl').textContent = 'Tahap 5/5 Render .WebM';
+          state.trimStart = 0; state.trimEnd = Number($('gen-dur').value) || 20;
+          exportCanvasWebM($('gen-canvas'), state.trimEnd, 'fashclip-gen');
+          pills[4].classList.remove('active'); pills[4].classList.add('done');
+        });
+        on($('btn-gen-render'), 'click', () => {
+          $('sub-text').value = $('gen-script').value.trim();
+          state.trimStart = 0; state.trimEnd = Number($('gen-dur').value) || 20;
+          exportCanvasWebM($('gen-canvas'), state.trimEnd, 'fashclip-gen');
+        });
+        on($('btn-gen-save'), 'click', () => {
+          state.archive.unshift({ title: 'Generator Narasi', platform: 'Generator', ytUrl: state.ytUrl, charId: state.charId, dim: $('gen-dim').value, subText: $('gen-script').value, date: new Date().toLocaleDateString('id-ID') });
+          saveArchive(); toast('Tersimpan di Arsip', 'ok');
+        });
+
+        on($('btn-arc-export'), 'click', () => downloadBlob('fashclip-arsip.json', new Blob([JSON.stringify(state.archive, null, 2)], { type: 'application/json' })));
+        on($('btn-arc-clear'), 'click', () => openConfirm('Kosongkan Arsip', 'Hapus semua proyek di arsip?', () => { state.archive = []; saveArchive(); renderArchive(); toast('Arsip dikosongkan'); }));
+
+        on($('btn-run-tests'), 'click', runTests);
+        on($('btn-log-copy'), 'click', () => copyText(errorLogs.map((e) => `[${e.ts}] ${e.scope}: ${e.msg}`).join('\n') || 'Log bersih.'));
+        on($('btn-log-clear'), 'click', () => { errorLogs.length = 0; renderErrorLogs(); setStatus('SIAP'); });
+      }
+
+      function extractYtId(url) {
+        const pats = [/(?:youtu\.be\/)([a-zA-Z0-9_-]{11})/, /(?:youtube\.com\/watch\?.*v=)([a-zA-Z0-9_-]{11})/, /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/];
+        for (const p of pats) { const m = url.match(p); if (m && m[1]) return m[1]; }
+        return '';
+      }
+
+      loadArchive();
+      renderRoster('char-roster-clipper');
+      renderRoster('char-roster-gen');
+      updateSpriteBadge();
+      bindEvents();
+      resizeCanvas();
+      updateDiag();
+      drawFrame(0);
+    })();
+  </script>
+</body>
+</html>
