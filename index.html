@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0e10"><title>FashClip Studio Pro</title>
+<style>
+:root{--bg:#0e0e10;--p:#151518;--p2:#1e1e22;--line:#2a2a30;--amber:#f59e0b;--txt:#f4f4f5;--muted:#a1a1aa;--green:#4ade80;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.45 Inter,system-ui,Arial,sans-serif}button,input,select,textarea{font:inherit}button{background:#242429;border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:8px 11px;cursor:pointer}button:hover{border-color:#777}button.primary{background:var(--amber);color:#17120a;border-color:var(--amber);font-weight:800}button.active{color:var(--amber);border-color:var(--amber);background:#33260e}button:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{background:#101013;border:1px solid var(--line);border-radius:7px;color:var(--txt);padding:8px;min-width:0}input[type=range]{padding:0;accent-color:var(--amber);width:100%}label{font-size:11px;color:var(--muted)}.app{max-width:1600px;margin:auto;padding:12px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 12px}.brand{font-weight:900;font-size:19px;letter-spacing:.3px}.brand i{font-style:normal;background:var(--amber);color:#17120a;padding:5px 8px;border-radius:7px;margin-right:7px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);overflow:auto;margin-bottom:12px}.tab{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--muted);white-space:nowrap}.tab.active{color:var(--amber);border-bottom-color:var(--amber)}.page.hidden,.hidden{display:none!important}.workspace{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,.85fr);gap:12px}.panel{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.panel h2{font-size:13px;margin:0 0 10px;letter-spacing:.3px}.panel h3{font-size:12px;margin:12px 0 7px;color:#e4e4e7}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:8px}.field{display:grid;gap:5px;min-width:0;flex:1}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.monitor{background:#08080a;border:1px solid #34343a;border-radius:8px;overflow:hidden}.monitor canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}.monitor video{display:none}.monitorbar{background:#111114;padding:7px 9px;display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:9px 0}.modes{display:flex;gap:5px}.modes button{min-width:48px}.split{display:grid;grid-template-columns:1fr 1fr;gap:7px}.chargrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.char{display:flex;gap:7px;align-items:center;text-align:left;padding:7px}.avatar{width:34px;height:34px;display:grid;place-items:center;background:#29292f;border-radius:7px;font-size:20px;flex:none}.char small{display:block;color:var(--muted);font-size:10px}.sectionline{border:0;border-top:1px solid var(--line);margin:12px 0}.control{display:grid;grid-template-columns:1fr 100px;align-items:center;gap:9px;margin:7px 0}.control span{font-size:11px;color:#d4d4d8}.control output{font-size:10px;color:var(--amber);text-align:right;font-variant-numeric:tabular-nums}.track{background:#0c0c0f;border:1px solid var(--line);border-radius:7px;padding:8px;overflow:auto}.trackrow{display:grid;grid-template-columns:80px minmax(240px,1fr);gap:8px;align-items:center;margin:5px 0}.trackname{font-size:10px;color:var(--muted)}.tracklane{height:25px;background:#19191e;border-radius:4px;position:relative;min-width:240px}.key{position:absolute;top:6px;width:11px;height:13px;background:var(--amber);transform:skew(-18deg);border-radius:2px}.timelinehead{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px}.sublist{display:grid;gap:5px;max-height:140px;overflow:auto}.subrow{display:grid;grid-template-columns:65px 65px 1fr 30px;gap:5px}.subrow input{width:100%;font-size:11px;padding:6px}.drop{border:1px dashed #555560;border-radius:7px;padding:10px;text-align:center;color:var(--muted);font-size:11px}.drop.drag{border-color:var(--amber);background:#211a0c}.notice{padding:9px;border-radius:7px;background:#211a0c;border:1px solid #5a4114;color:#f6d89c;font-size:11px}.log{background:#09090b;border:1px solid var(--line);border-radius:7px;padding:9px;white-space:pre-wrap;max-height:210px;overflow:auto;font:10px/1.5 ui-monospace,monospace;color:#c4c4cc}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:9px;background:#101013;border:1px solid var(--line);border-radius:7px}.stat b{font-size:17px;display:block}.stat span{font-size:10px;color:var(--muted)}.project{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0}.foot{text-align:center;color:#686872;font-size:10px;padding:14px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.app{padding:9px}}@media(max-width:480px){.chargrid,.cols2{grid-template-columns:1fr}.control{grid-template-columns:1fr 75px}.top{align-items:flex-start}.subrow{grid-template-columns:53px 53px 1fr 28px}.panel{padding:10px}}
+</style></head>
+<body><div class="app">
+<header class="top"><div><div class="brand"><i>FC</i>FashClip <span class="muted" style="font-size:11px;font-weight:500">STUDIO PRO</span></div><div class="tiny">Local animation workstation • Rigging • Lip-sync • NLE</div></div><div class="row"><span class="tiny" id="localStatus">● LOKAL</span><button id="goGuide">Panduan</button></div></header>
+<nav class="tabs"><button class="tab active" data-page="studio">Studio</button><button class="tab" data-page="archive">Arsip</button><button class="tab" data-page="diagnostic">Panduan & Diagnostik</button></nav>
+<section id="studio" class="page">
+<div class="workspace">
+<main class="stack">
+<section class="panel"><div class="row between"><h2>PROGRAM MONITOR</h2><div class="row"><span class="tiny" id="fps">0 FPS</span><button id="fullscreen">⛶ Fullscreen</button></div></div>
+<div class="monitor"><canvas id="stage" width="960" height="540"></canvas><video id="video" playsinline controls></video><div class="monitorbar"><span id="mediaName">Tidak ada media aktif</span><span id="clock">00:00:00</span></div></div>
+<div class="toolbar"><div class="modes"><button class="active" data-mode="2D">2D</button><button data-mode="3D">3D</button><button data-mode="4D">4D</button></div><div class="row"><button id="play">▶ Play</button><button id="pause">Ⅱ</button><button id="stop">■</button><button id="render" class="primary">Render WebM</button></div></div>
+<div class="row between"><span class="tiny">KAMERA VIEWPORT · Drag untuk orbit / pan</span><span class="tiny" id="timecode">00:00 / 00:00</span></div><input id="scrub" type="range" min="0" max="1000" value="0">
+<div class="cols2"><div class="field"><label>IN POINT (DETIK)</label><input id="inPoint" type="number" min="0" step=".1" value="0"></div><div class="field"><label>OUT POINT (DETIK)</label><input id="outPoint" type="number" min="0" step=".1" value="0"></div></div>
+</section>
+<section class="panel"><div class="timelinehead"><h2>ANIMATION TIMELINE</h2><div class="row"><button id="keyframe">◆ Set Keyframe</button><button id="autoKey">Auto Key: OFF</button></div></div>
+<div class="track"><div class="trackrow"><span class="trackname">Root / Body</span><div class="tracklane" id="bodyLane"></div></div><div class="trackrow"><span class="trackname">Arms / Hands</span><div class="tracklane" id="armLane"></div></div><div class="trackrow"><span class="trackname">Face / Mouth</span><div class="tracklane" id="faceLane"></div></div></div>
+<div class="row between" style="margin-top:8px"><span class="tiny">Pose keyframes tersimpan lokal. Klik keyframe untuk pindah waktu.</span><button id="clearKeys">Hapus keyframe</button></div>
+</section>
+<section class="panel"><div class="row between"><h2>SUBTITLE / CAPTION</h2><button id="addSub">＋ Baris</button></div><div id="subtitles" class="sublist"></div><div class="row" style="margin-top:8px"><button id="exportSrt">Unduh SRT</button><span class="tiny">Safe zone bawah, di atas kontrol monitor.</span></div></section>
+</main>
+<aside class="stack">
+<section class="panel"><h2>MEDIA SOURCE</h2><div class="field"><label>REFERENSI YOUTUBE / TIKTOK</label><input id="url" type="url" placeholder="Tempel URL video..."></div><div class="row" style="margin-top:7px"><button id="poster">Kartu Poster</button><button id="openUrl">Buka Tautan</button></div><div id="posterNote" class="notice hidden" style="margin-top:7px">URL hanya disimpan sebagai referensi. Untuk mengedit dan mengekspor, pilih file video lokal. Browser tidak dapat mengambil stream dari platform secara langsung.</div><hr class="sectionline">
+<div class="row"><button class="primary" id="pickVideo">＋ Impor Video</button><button id="sample">Contoh Visual</button><input id="videoFile" class="hidden" type="file" accept="video/mp4,video/webm,video/quicktime,.mov"></div><div class="tiny">MP4 · WebM · MOV. Video tidak diunggah ke server.</div></section>
+<section class="panel"><h2>CHARACTER LIBRARY</h2><div class="chargrid">
+<button class="char active" data-char="0"><span class="avatar">🧑🏻</span><span>Karakter 1<small>Jaket hangat</small></span></button>
+<button class="char" data-char="1"><span class="avatar">🐼</span><span>Panda<small>Maskot FashClip</small></span></button>
+<button class="char" data-char="2"><span class="avatar">🧒🏻</span><span>Karakter 2<small>Kaos putih</small></span></button>
+<button class="char" data-char="3"><span class="avatar">👦🏻</span><span>Karakter 3<small>Sweater kuning</small></span></button></div>
+<div class="field" style="margin-top:9px"><label>GANTI SPRITE KARAKTER TERPILIH</label><div class="drop" id="spriteDrop">Drop PNG / JPG / WebP atau <button id="pickSprite">Pilih file</button><input id="spriteFile" class="hidden" type="file" accept="image/png,image/jpeg,image/webp"></div></div><div class="tiny" style="margin-top:5px">Sprite mengganti tampilan karakter; rig tulang prosedural bekerja pada karakter vector bawaan.</div></section>
+<section class="panel"><div class="row between"><h2>2D SKELETAL RIG</h2><span class="tiny" id="rigState">RIG ACTIVE</span></div>
+<div class="control"><span>Putar badan / torso</span><output id="o_torso">0°</output><input id="torso" type="range" min="-35" max="35" value="0"><i></i></div>
+<div class="control"><span>Lengan kiri</span><output id="o_armL">-25°</output><input id="armL" type="range" min="-150" max="150" value="-25"><i></i></div>
+<div class="control"><span>Lengan kanan</span><output id="o_armR">25°</output><input id="armR" type="range" min="-150" max="150" value="25"><i></i></div>
+<div class="control"><span>Siku kiri</span><output id="o_elbowL">15°</output><input id="elbowL" type="range" min="-130" max="130" value="15"><i></i></div>
+<div class="control"><span>Siku kanan</span><output id="o_elbowR">-15°</output><input id="elbowR" type="range" min="-130" max="130" value="-15"><i></i></div>
+<div class="control"><span>Gerak kepala</span><output id="o_head">0°</output><input id="head" type="range" min="-35" max="35" value="0"><i></i></div>
+<div class="control"><span>Ekspresi / senyum</span><output id="o_smile">50%</output><input id="smile" type="range" min="0" max="100" value="50"><i></i></div>
+<div class="row"><button id="resetPose">Reset Pose</button><button id="wave">Gesture Wave</button><button id="talkGesture">Gesture Talk</button></div>
+</section>
+<section class="panel"><div class="row between"><h2>FACIAL & LIP-SYNC</h2><span class="tiny" id="visemeName">REST</span></div>
+<div class="statgrid"><div class="stat"><b id="rms">0.00</b><span>ENERGY</span></div><div class="stat"><b id="pitch">—</b><span>PITCH BAND</span></div><div class="stat"><b id="mouth">0</b><span>OPEN</span></div></div>
+<div class="control"><span>Gain analisis</span><output id="o_gain">1.4×</output><input id="gain" type="range" min=".5" max="4" step=".1" value="1.4"><i></i></div>
+<div class="control"><span>Kecepatan kedip</span><output id="o_blink">1.0×</output><input id="blinkRate" type="range" min=".2" max="3" step=".1" value="1"><i></i></div>
+<div class="control"><span>Intensitas gesture</span><output id="o_gesture">70%</output><input id="gesture" type="range" min="0" max="100" value="70"><i></i></div>
+<div class="row"><button id="lipSync" class="active">Lip-sync AUTO: ON</button><button id="blink" class="active">Blink: ON</button></div>
+<div class="tiny" style="margin-top:7px">6 viseme pendekatan: A · E · O · U · M/B/P · REST. Analisis audio real-time menggunakan Web Audio FFT + RMS. Bukan pengenal fonem bahasa.</div>
+</section>
+<section class="panel"><h2>SCENE / OUTPUT</h2><div class="field"><label>MODE KARAKTER</label><select id="viewMode"><option value="full">Layar penuh animasi</option><option value="overlay">Overlay di atas video</option></select></div><div class="field" style="margin-top:8px"><label>RESOLUSI OUTPUT</label><select id="resolution"><option value="960x540">960 × 540</option><option value="1280x720">1280 × 720</option><option value="640x360">640 × 360</option></select></div><div id="renderStatus" class="tiny" style="margin-top:8px">Siap. Impor video lokal untuk mulai.</div></section>
+</aside></div>
+</section>
+<section id="archive" class="page hidden"><section class="panel"><div class="row between"><h2>ARSIP PROYEK</h2><div class="row"><button id="backup">Backup JSON</button><button id="importBtn">Impor JSON</button><input id="importFile" class="hidden" type="file" accept="application/json"></div></div><p class="tiny">Pengaturan, rig, keyframe, dan subtitle tersimpan di localStorage. File media tidak disalin.</p><div id="projects"></div></section></section>
+<section id="diagnostic" class="page hidden"><div class="workspace"><section class="panel"><h2>PANDUAN PRODUKSI</h2><ol><li>Impor video lokal dari perangkat. URL platform hanya dapat dijadikan referensi.</li><li>Pilih karakter bawaan atau upload sprite. Untuk rigging tulang penuh, gunakan karakter vector bawaan.</li><li>Atur torso, kepala, bahu, siku, dan ekspresi pada panel rig.</li><li>Putar audio asli untuk analisis enam viseme otomatis dan gesture berdasarkan energi suara.</li><li>Atur keyframe di timeline untuk menyimpan pose pada waktu tertentu.</li><li>Atur subtitle, trim IN/OUT, lalu render WebM. Ekspor SRT terpisah.</li></ol><div class="notice">Batasan teknis: rigging ini adalah 2D skeletal procedural berbasis joint/segmen, bukan sistem 3D mesh skinning profesional seperti Blender. Lip-sync memakai klasifikasi energi/frekuensi sebagai pendekatan viseme, bukan transkripsi fonem akurat. URL YouTube/TikTok tidak dapat diekstrak oleh HTML lokal.</div><h3>Informasi Browser</h3><div class="log" id="device"></div></section><section class="panel"><h2>DIAGNOSTIK SISTEM</h2><div class="statgrid"><div class="stat"><b id="fpsDiag">0</b><span>FPS</span></div><div class="stat"><b id="storage">—</b><span>ARSIP</span></div><div class="stat"><b id="mediaDiag">NONE</b><span>MEDIA</span></div></div><div class="row" style="margin:12px 0"><button id="test" class="primary">Jalankan Tes Otomatis</button><button id="clearLog">Bersihkan Log</button></div><div id="testResult" class="tiny"></div><h3>LOG ERROR IN-APP</h3><div class="log" id="log">FashClip Studio Pro siap.</div></section></div></section>
+<div class="foot">FashClip Studio Pro · Browser local workstation · Tidak ada API key / backend / CDN</div>
+</div>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+try{document.documentElement.dataset.fashclipJs='active'}catch(e){}
+const S={mode:'2D',char:0,view:'full',camera:{x:0,y:0,rot:0},sprites:[null,null,null,null],pose:{torso:0,armL:-25,armR:25,elbowL:15,elbowR:-15,head:0,smile:50},keys:[],autoKey:false,subtitles:[],raf:0,last:0,fps:0,frames:0,fpsAt:0,energy:0,viseme:'REST',mouth:0,blinkOn:true,lipOn:true,gesture:70,blinkRate:1,audioCtx:null,analyser:null,sourceMap:new WeakMap(),videoURL:null,recording:false,logs:[],projectId:null,echo:[],poster:''};
+const C=$('#stage'),X=C.getContext('2d'),V=$('#video');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,Number.isFinite(+v)?+v:a));
+const rad=d=>d*Math.PI/180,finite=n=>Number.isFinite(n)?n:0;
+function log(m,type='info'){S.logs.push(`[${new Date().toLocaleTimeString()}] ${type.toUpperCase()} ${String(m)}`);S.logs=S.logs.slice(-100);$('#log').textContent=S.logs.join('\n')}
+window.addEventListener('error',e=>log(e.message,'error'));window.addEventListener('unhandledrejection',e=>log(e.reason||'Promise rejection','error'));
+function safeArc(c,x,y,r,a=0,b=Math.PI*2){r=Math.max(0,finite(r));if(r<=0||![x,y,a,b].every(Number.isFinite))return;c.beginPath();c.arc(x,y,r,a,b)}
+function safeLine(c,a,b,w,color){if(![a.x,a.y,b.x,b.y,w].every(Number.isFinite))return;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.lineWidth=Math.max(.1,w);c.strokeStyle=color;c.lineCap='round';c.stroke()}
+function project3D(x,y,z){const f=520/(520+Math.max(-450,finite(z)));return{x:480+(finite(x)+S.camera.x)*f,y:270+(finite(y)+S.camera.y)*f,s:f}}
+function project4D(x,y,z,w,t){const k=1/(1+clamp(w*.22*Math.sin(t),-.65,.65));return project3D(x*k,y*k,z*k)}
+function save(c,fn){c.save();try{fn()}finally{c.restore()}}
+function rr(c,x,y,w,h,r,color){c.beginPath();r=Math.max(0,Math.min(r,w/2,h/2));if(typeof c.roundRect==='function'){c.roundRect(x,y,w,h,r)}else{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}c.fillStyle=color;c.fill()}
+function localAudio(el){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;S.audioCtx||=new AC();if(!S.sourceMap.has(el)){const src=S.audioCtx.createMediaElementSource(el),an=S.audioCtx.createAnalyser(),gain=S.audioCtx.createGain();an.fftSize=2048;an.smoothingTimeConstant=.72;src.connect(an);an.connect(gain);gain.connect(S.audioCtx.destination);S.sourceMap.set(el,{src,an,gain})}S.analyser=S.sourceMap.get(el).an;S.audioCtx.resume()}catch(e){log('Audio graph: '+e.message,'warn')}}
+function analyseAudio(){if(!S.analyser){S.energy*=.92;return}const n=S.analyser.fftSize,buf=new Uint8Array(n),freq=new Uint8Array(S.analyser.frequencyBinCount);S.analyser.getByteTimeDomainData(buf);S.analyser.getByteFrequencyData(freq);let rms=0;for(let v of buf){let d=(v-128)/128;rms+=d*d}rms=Math.sqrt(rms/n);S.energy=clamp(rms*Number($('#gain').value)*5,0,1.5);
+ let low=0,mid=0,high=0;for(let i=2;i<freq.length;i++){if(i<18)low+=freq[i];else if(i<90)mid+=freq[i];else high+=freq[i]}const total=low+mid+high+1;low/=total;mid/=total;high/=total;
+ if(S.energy<.035)S.viseme='REST';else if(S.energy<.11)S.viseme='M/B/P';else if(low>.49)S.viseme='O';else if(high>.39)S.viseme='E';else if(mid>.43)S.viseme='A';else S.viseme='U';
+ S.mouth=S.lipOn?clamp(S.energy*(S.viseme==='A'?1.1:.65),0,1):0;
+ $('#rms').textContent=S.energy.toFixed(2);$('#pitch').textContent=low>mid&&low>high?'LOW':high>mid?'HIGH':'MID';$('#mouth').textContent=S.mouth.toFixed(2);$('#visemeName').textContent=S.viseme;
+}
+function poseAt(t){if(!S.keys.length)return S.pose;const k=S.keys.slice().sort((a,b)=>a.t-b.t);if(t<=k[0].t)return k[0].p;if(t>=k[k.length-1].t)return k[k.length-1].p;let i=0;while(i<k.length-1&&k[i+1].t<t)i++;const a=k[i],b=k[i+1],u=clamp((t-a.t)/(b.t-a.t||1),0,1),out={};for(const n in a.p)out[n]=a.p[n]+(b.p[n]-a.p[n])*u;return out}
+function drawBg(t){X.fillStyle='#0b0b0e';X.fillRect(0,0,C.width,C.height);const g=X.createLinearGradient(0,0,0,C.height);g.addColorStop(0,'#19191e');g.addColorStop(1,'#0c0c10');X.fillStyle=g;X.fillRect(0,0,C.width,C.height);if(S.mode!=='2D'){save(X,()=>{X.strokeStyle='rgba(245,158,11,.16)';X.lineWidth=1;for(let i=-8;i<=8;i++){X.beginPath();X.moveTo(480+i*75,300);X.lineTo(480+i*175,540);X.stroke()}for(let j=0;j<9;j++){let y=300+Math.pow(j/8,1.7)*240;X.beginPath();X.moveTo(0,y);X.lineTo(960,y);X.stroke()}})}}
+function limb(a,b,width,color,joint=true){safeLine(X,a,b,width,color);if(joint){X.fillStyle=color;safeArc(X,b.x,b.y,width*.45);X.fill()}}
+function drawCharacter(t){const p=poseAt(V.currentTime||t),scale=S.view==='overlay'?.72:1,cx=S.view==='overlay'?745:480,cy=S.view==='overlay'?385:370;const sprite=S.sprites[S.char];if(sprite&&sprite.complete){save(X,()=>{X.translate(cx,cy);X.scale(scale,scale);X.drawImage(sprite,-115,-260,230,280)});return}
+ const panda=S.char===1,skin=panda?'#f7f7f5':'#e8b995',shirt=S.char===0?'#e87919':S.char===2?'#f5f5f5':'#f3c51b',pants=S.char===2?'#d92e3c':S.char===3?'#285c9a':'#292b32';
+ const energy=S.lipOn?S.energy:0,gesture=Number($('#gesture').value)/100,beat=Math.sin(t*3.2)*2+energy*7;
+ save(X,()=>{X.translate(cx,cy+beat);X.scale(scale,scale);X.rotate(rad(p.torso));
+ // legs with joint articulation
+ const hip={x:0,y:-65};const legL={x:-29,y:5},legR={x:29,y:5};
+ limb(hip,legL,27,pants);limb(hip,legR,27,pants);
+ rr(X,legL.x-25,legL.y-5,48,18,7,'#f5f5f5');rr(X,legR.x-18,legR.y-5,48,18,7,'#f5f5f5');
+ // torso and neck
+ rr(X,-57,-190,114,130,24,panda?'#fff':shirt);
+ if(S.char===0){rr(X,-57,-190,114,28,8,'#facc15');rr(X,-57,-162,114,26,4,'#dc3b25');}
+ if(S.char===1){rr(X,-60,-187,22,117,9,'#17171c');rr(X,38,-187,22,117,9,'#17171c');safeArc(X,0,-120,38);X.fillStyle='#fff';X.fill()}
+ X.fillStyle=skin;rr(X,-14,-211,28,28,7,skin);
+ // arms: shoulder -> elbow -> wrist, angles are editable bones
+ const shoulderL={x:-48,y:-172},shoulderR={x:48,y:-172};
+ const al=rad(p.armL+(gesture*energy*32*Math.sin(t*4))),ar=rad(p.armR-(gesture*energy*32*Math.cos(t*4)));
+ const el=rad(p.elbowL),er=rad(p.elbowR);
+ const elbowL={x:shoulderL.x+Math.sin(al)*48,y:shoulderL.y+Math.cos(al)*48};
+ const elbowR={x:shoulderR.x+Math.sin(ar)*48,y:shoulderR.y+Math.cos(ar)*48};
+ const wristL={x:elbowL.x+Math.sin(al+el)*43,y:elbowL.y+Math.cos(al+el)*43};
+ const wristR={x:elbowR.x+Math.sin(ar+er)*43,y:elbowR.y+Math.cos(ar+er)*43};
+ const armColor=panda?'#17171c':shirt;limb(shoulderL,elbowL,18,armColor);limb(elbowL,wristL,15,armColor);limb(shoulderR,elbowR,18,armColor);limb(elbowR,wristR,15,armColor);
+ safeArc(X,wristL.x,wristL.y,10);X.fillStyle=skin;X.fill();safeArc(X,wristR.x,wristR.y,10);X.fillStyle=skin;X.fill();
+ // head pivot
+ save(X,()=>{X.translate(0,-222);X.rotate(rad(p.head));X.translate(0,222);
+ if(panda){X.fillStyle='#17171c';safeArc(X,-39,-246,23);X.fill();safeArc(X,39,-246,23);X.fill();X.fillStyle='#fff';safeArc(X,0,-232,58);X.fill();X.fillStyle='#111';safeArc(X,-21,-238,9);X.fill();safeArc(X,21,-238,9);X.fill();safeArc(X,0,-213,8);X.fill();X.strokeStyle='#111';X.lineWidth=3;X.beginPath();X.arc(0,-208,18,.15,Math.PI-.15);X.stroke()}
+ else{X.fillStyle='#151519';safeArc(X,0,-237,56);X.fill();X.fillStyle=skin;safeArc(X,0,-224,45);X.fill();X.fillStyle='#17171c';rr(X,-45,-266,90,27,12,'#151519');rr(X,-46,-257,17,35,6,'#151519');rr(X,29,-258,17,35,6,'#151519');
+ X.fillStyle='#222';safeArc(X,-18,-228,4);X.fill();safeArc(X,18,-228,4);X.fill();
+ const blinkOn=$('#blink').classList.contains('active');const blinkPhase=Math.max(0,Math.sin(t*Number($('#blinkRate').value)*1.2+1.5))>.995;
+ if(blinkOn&&blinkPhase){X.strokeStyle='#222';X.lineWidth=3;X.beginPath();X.moveTo(-25,-228);X.lineTo(-10,-228);X.moveTo(10,-228);X.lineTo(25,-228);X.stroke()}
+ else{X.fillStyle='#fff';safeArc(X,-18,-229,5);X.fill();safeArc(X,18,-229,5);X.fill();X.fillStyle='#17171c';safeArc(X,-18,-229,2.5);X.fill();safeArc(X,18,-229,2.5);X.fill()}
+ const open=S.lipOn?S.mouth:0,smile=(p.smile-50)/50;X.fillStyle='#602b2b';X.beginPath();X.ellipse(0,-201,7+open*10,Math.max(1,2+open*10),0,0,Math.PI*2);X.fill();if(open<.15){X.strokeStyle='#7d3535';X.lineWidth=2;X.beginPath();X.moveTo(-12,-202);X.quadraticCurveTo(0,-199+smile*7,12,-202);X.stroke()}
+ }
+ }); // head save
+ }); // body save
+}
+function drawSpatial(t){if(S.mode==='2D')return;for(let i=0;i<28;i++){let a=i*2.399+t*.25,r=100+(i%7)*26,w=S.mode==='4D'?Math.sin(t*1.7+i)*.8:0;let q=S.mode==='4D'?project4D(Math.cos(a)*r,Math.sin(a)*r,Math.sin(t+i)*60,w,t):project3D(Math.cos(a)*r,Math.sin(a)*r,Math.sin(t+i)*60);X.fillStyle='rgba(245,158,11,.35)';safeArc(X,q.x,q.y,Math.max(1,3*q.s));X.fill()}S.echo.push({t});S.echo=S.echo.filter(e=>t-e.t<.45);S.echo.forEach((e,i)=>{X.strokeStyle=`rgba(245,158,11,${i/S.echo.length*.15})`;X.beginPath();X.ellipse(480,370,75+i*5,115+i*5,0,0,Math.PI*2);X.stroke()});if(S.mode==='4D'){X.strokeStyle='rgba(245,158,11,.7)';X.lineWidth=2;X.beginPath();for(let i=0;i<16;i++){let a=i*Math.PI/8+t*.4,q=project4D(Math.cos(a)*105,Math.sin(a)*105,0,Math.sin(a*2+t),t);i?X.lineTo(q.x,q.y):X.moveTo(q.x,q.y)}X.closePath();X.stroke()}}
+function drawCaption(t){let s=S.subtitles.find(x=>t>=x.start&&t<=x.end&&x.text.trim());if(!s)return;X.font='bold 23px system-ui';X.textAlign='center';let text=s.text;while(text.length>5&&X.measureText(text).width>800)text=text.slice(0,-1);const w=X.measureText(text).width;rr(X,480-w/2-15,480,w+30,38,7,'rgba(0,0,0,.8)');X.fillStyle='#fff';X.fillText(text,480,506)}
+function drawVideoFrame(){
+ if(V.readyState<2||!V.videoWidth||!V.videoHeight)return false;
+ try{
+  const vw=V.videoWidth,vh=V.videoHeight;
+  const scale=Math.min(C.width/vw,C.height/vh);
+  const w=vw*scale,h=vh*scale;
+  const x=(C.width-w)/2,y=(C.height-h)/2;
+  X.save();
+  // Video selalu menjadi layer dasar agar hasil impor terlihat pada Program Monitor.
+  // Mode Overlay sedikit meredupkan video supaya karakter lebih menonjol.
+  X.globalAlpha=S.view==='overlay'?.86:1;
+  X.drawImage(V,x,y,w,h);
+  X.restore();
+  return true;
+ }catch(e){X.globalAlpha=1;return false}
+}
+function render(t){
+ drawBg(t);
+ const hasVideo=drawVideoFrame();
+ if(!hasVideo)drawSpatial(t);
+ else if(S.mode!=='2D')drawSpatial(t);
+ drawCharacter(t);
+ drawCaption(V.currentTime||t);
+}
+function loop(now){S.last=now;S.frames++;if(now-S.fpsAt>500){S.fps=Math.round(S.frames*1000/(now-S.fpsAt||1));S.frames=0;S.fpsAt=now;$('#fps').textContent=S.fps+' FPS';$('#fpsDiag').textContent=S.fps}try{analyseAudio();render(now/1000);if(V.duration){$('#scrub').value=V.currentTime/V.duration*1000;$('#timecode').textContent=fmt(V.currentTime)+' / '+fmt(V.duration);$('#clock').textContent=fmt(V.currentTime)}if(S.recording&&V.currentTime>=Number($('#outPoint').value||V.duration))V.pause()}catch(e){if(!S.loopError){S.loopError=true;log('Kesalahan monitor: '+(e.message||e),'error')}}S.raf=requestAnimationFrame(loop)}
+function fmt(s){s=Math.max(0,Math.floor(finite(s)));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function updatePoseUI(){for(const n in S.pose){const el=$('#'+n);if(el)el.value=S.pose[n];const out=$('#o_'+n);if(out)out.textContent=(n==='smile'?Math.round(S.pose[n])+'%':Math.round(S.pose[n])+'°')}}
+function applyPoseFromUI(){for(const n in S.pose)S.pose[n]=Number($('#'+n).value);updatePoseUI();if(S.autoKey)putKey()}
+for(const n of Object.keys(S.pose))$('#'+n).addEventListener('input',applyPoseFromUI);
+function putKey(){const t=V.currentTime||0;S.keys=S.keys.filter(k=>Math.abs(k.t-t)>.03);S.keys.push({t,p:{...S.pose}});S.keys.sort((a,b)=>a.t-b.t);drawKeys();save()}
+function drawKeys(){for(const lane of ['bodyLane','armLane','faceLane'])$('#'+lane).innerHTML='';const dur=V.duration||30;S.keys.forEach(k=>{const lane=k.p.smile!==undefined?'bodyLane':'bodyLane';const pct=clamp(k.t/dur*100,0,100);['bodyLane','armLane','faceLane'].forEach(id=>{const d=document.createElement('button');d.className='key';d.style.left=`calc(${pct}% - 5px)`;d.title=fmt(k.t);d.onclick=()=>{V.currentTime=k.t;S.pose={...k.p};updatePoseUI()};$('#'+id).append(d)})})}
+function setMode(m){S.mode=m;$$('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));save()}
+function setChar(i){S.char=i;$$('[data-char]').forEach(b=>b.classList.toggle('active',+b.dataset.char===i));save()}
+function page(id){$$('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='archive')renderArchive();if(id==='diagnostic')deviceInfo()}
+$$('.tab').forEach(b=>b.onclick=()=>page(b.dataset.page));$('#goGuide').onclick=()=>page('diagnostic');$$('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$$('[data-char]').forEach(b=>b.onclick=()=>setChar(+b.dataset.char));
+function loadVideo(f){
+ if(!f||!/^video\/(mp4|webm|quicktime)$/.test(f.type)&&!/\.(mp4|webm|mov)$/i.test(f.name||'')){
+  log('Format video tidak didukung. Gunakan MP4, WebM, atau MOV.','warn');return;
+ }
+ if(S.videoURL)URL.revokeObjectURL(S.videoURL);
+ S.videoURL=URL.createObjectURL(f);
+ V.pause();V.removeAttribute('src');V.src=S.videoURL;V.load();
+ $('#mediaName').textContent='Memuat: '+f.name;
+ $('#mediaDiag').textContent='MEMUAT';
+ V.onloadedmetadata=()=>{
+  $('#outPoint').value=V.duration.toFixed(2);
+  $('#mediaName').textContent=f.name;
+  $('#mediaDiag').textContent='LOCAL · '+V.videoWidth+'×'+V.videoHeight;
+  save();log('Metadata video terbaca: '+f.name);
+ };
+ V.onloadeddata=()=>{
+  $('#renderStatus').textContent='Video siap ditampilkan di Program Monitor.';
+  log('Frame video berhasil dimuat.');
+  if(S.audioCtx)S.audioCtx.resume().catch(()=>{});
+ };
+ V.onerror=()=>{const msg=V.error?(' kode '+V.error.code):'';$('#mediaName').textContent='Gagal membaca video';$('#renderStatus').textContent='Browser tidak dapat membaca file video ini.';log('Video gagal dimuat'+msg,'error')};
+}
+$('#pickVideo').onclick=()=>$('#videoFile').click();$('#videoFile').onchange=e=>{if(e.target.files[0])loadVideo(e.target.files[0])};$('#play').onclick=()=>{if(!V.src)return log('Impor video lokal dahulu','warn');V.currentTime=Math.max(0,+$('#inPoint').value||0);if(S.audioCtx)S.audioCtx.resume().catch(()=>{});V.play().then(()=>$('#renderStatus').textContent='Memutar video dan animasi.').catch(e=>log('Tidak bisa memutar video: '+e.message,'warn'))};$('#pause').onclick=()=>V.pause();$('#stop').onclick=()=>{V.pause();V.currentTime=+$('#inPoint').value||0};$('#scrub').oninput=e=>{if(V.duration)V.currentTime=V.duration*e.target.value/1000};
+$('#poster').onclick=()=>{try{const u=new URL($('#url').value);if(!['youtube.com','www.youtube.com','youtu.be','m.youtube.com','tiktok.com','www.tiktok.com','vm.tiktok.com'].includes(u.hostname))throw Error();$('#posterNote').classList.remove('hidden');S.poster=u.href;save()}catch(e){$('#posterNote').classList.remove('hidden');log('URL tidak valid atau domain tidak didukung','warn')}};$('#openUrl').onclick=()=>{try{const u=new URL($('#url').value);if(!/^https?:$/.test(u.protocol))throw Error();window.open(u.href,'_blank','noopener')}catch(e){log('URL tidak valid','warn')}};
+$('#sample').onclick=()=>{const svg='<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540"><rect width="100%" height="100%" fill="#17171c"/><circle cx="480" cy="220" r="90" fill="#f59e0b"/><path d="M0 420L960 300V540H0" fill="#292930"/><text x="480" y="470" fill="white" text-anchor="middle" font-size="36">FashClip Studio Pro</text></svg>';const im=new Image();im.onload=()=>X.drawImage(im,0,0,960,540);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);$('#mediaName').textContent='Contoh kanvas tanpa audio';log('Contoh visual ditampilkan')};
+$('#pickSprite').onclick=()=>$('#spriteFile').click();$('#spriteFile').onchange=e=>{if(e.target.files[0])loadSprite(e.target.files[0])};function loadSprite(f){if(!/^image\/(png|jpeg|webp)$/.test(f.type))return log('Format sprite tidak didukung','warn');const im=new Image();im.onload=()=>{S.sprites[S.char]=im;log('Sprite custom dipasang')};im.src=URL.createObjectURL(f)}const drop=$('#spriteDrop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');if(e.dataTransfer.files[0])loadSprite(e.dataTransfer.files[0])};
+$('#viewMode').onchange=e=>{S.view=e.target.value;save()};$('#resetPose').onclick=()=>{S.pose={torso:0,armL:-25,armR:25,elbowL:15,elbowR:-15,head:0,smile:50};updatePoseUI();save()};$('#wave').onclick=()=>{S.pose.armR=-115;S.pose.elbowR=35;updatePoseUI();putKey()};$('#talkGesture').onclick=()=>{S.pose.armL=-55;S.pose.armR=55;S.pose.elbowL=40;S.pose.elbowR=-40;updatePoseUI();putKey()};
+$('#keyframe').onclick=putKey;$('#autoKey').onclick=()=>{S.autoKey=!S.autoKey;$('#autoKey').textContent='Auto Key: '+(S.autoKey?'ON':'OFF');$('#autoKey').classList.toggle('active',S.autoKey)};$('#clearKeys').onclick=()=>{S.keys=[];drawKeys();save()};$('#lipSync').onclick=()=>{S.lipOn=!S.lipOn;$('#lipSync').classList.toggle('active',S.lipOn)};$('#blink').onclick=()=>{$('#blink').classList.toggle('active')};
+$('#gain').oninput=e=>$('#o_gain').textContent=(+e.target.value).toFixed(1)+'×';$('#blinkRate').oninput=e=>$('#o_blink').textContent=(+e.target.value).toFixed(1)+'×';$('#gesture').oninput=e=>$('#o_gesture').textContent=e.target.value+'%';
+$('#addSub').onclick=()=>{S.subtitles.push({start:V.currentTime||0,end:(V.currentTime||0)+3,text:'Tulis subtitle'});drawSubs();save()};
+function drawSubs(){$('#subtitles').innerHTML='';S.subtitles.forEach((s,i)=>{const row=document.createElement('div');row.className='subrow';for(const [key,val] of [['start',s.start],['end',s.end],['text',s.text]]){const inp=document.createElement('input');inp.value=val;inp.type=key==='text'?'text':'number';if(key!=='text')inp.step='.1';inp.oninput=()=>{s[key]=key==='text'?inp.value.slice(0,300):clamp(+inp.value,0,1e6);save()};row.append(inp)}const del=document.createElement('button');del.textContent='×';del.onclick=()=>{S.subtitles.splice(i,1);drawSubs();save()};row.append(del);$('#subtitles').append(row)})}
+function stime(s){let h=Math.floor(s/3600),m=Math.floor(s%3600/60),q=Math.floor(s%60),ms=Math.floor((s%1)*1000);return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(q).padStart(2,'0')},${String(ms).padStart(3,'0')}`}
+function download(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+$('#exportSrt').onclick=()=>download('fashclip-subtitle.srt',new Blob([S.subtitles.map((s,i)=>`${i+1}\n${stime(s.start)} --> ${stime(s.end)}\n${s.text}`).join('\n\n')],{type:'text/plain;charset=utf-8'}));
+$('#resolution').onchange=e=>{const [w,h]=e.target.value.split('x').map(Number);C.width=w+(w%2);C.height=h+(h%2);log('Resolusi kanvas diperbarui')};
+$('#fullscreen').onclick=()=>$('.monitor').requestFullscreen?.().catch(()=>{});
+C.addEventListener('pointerdown',e=>{C.setPointerCapture(e.pointerId);S.drag={x:e.clientX,y:e.clientY,cx:S.camera.x,cy:S.camera.y}});C.addEventListener('pointermove',e=>{if(S.drag){S.camera.x=clamp(S.drag.cx+(e.clientX-S.drag.x),-220,220);S.camera.y=clamp(S.drag.cy+(e.clientY-S.drag.y),-160,160)}});C.addEventListener('pointerup',()=>S.drag=null);C.addEventListener('pointercancel',()=>S.drag=null);
+$('#render').onclick=async()=>{if(!V.src||!V.duration)return log('Impor video lokal terlebih dahulu','warn');if(!window.MediaRecorder||!C.captureStream)return log('Browser tidak mendukung MediaRecorder/captureStream','error');if(S.recording)return;const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime)return log('Codec WebM tidak tersedia','error');const start=clamp(+$('#inPoint').value,0,V.duration),end=clamp(+$('#outPoint').value||V.duration,start,V.duration);if(end<=start)return log('Rentang trim tidak valid','warn');
+try{S.recording=true;$('#renderStatus').textContent='Merekam frame dan audio…';V.pause();V.currentTime=start;await new Promise(r=>V.addEventListener('seeked',r,{once:true}));if(S.audioCtx)await S.audioCtx.resume();const stream=C.captureStream(30);const graph=S.sourceMap.get(V);if(graph){const dest=S.audioCtx.createMediaStreamDestination();graph.an.connect(dest);const at=dest.stream.getAudioTracks()[0];if(at)stream.addTrack(at)}const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000}),chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};const stopped=new Promise((res,rej)=>{rec.onstop=res;rec.onerror=e=>rej(e.error||Error('MediaRecorder error'))});rec.start(200);await V.play();await new Promise((resolve,reject)=>{const check=()=>{if(V.currentTime>=end||V.ended){V.pause();resolve()}else if(!S.recording)reject(Error('Render dihentikan'));else setTimeout(check,70)};check()});rec.stop();await stopped;download('FashClip-Pro-'+Date.now()+'.webm',new Blob(chunks,{type:mime}));$('#renderStatus').textContent='Render selesai.';log('Render WebM selesai')}catch(e){$('#renderStatus').textContent='Render gagal: '+e.message;log(e.message,'error')}finally{S.recording=false}};
+function data(){return{version:3,id:S.projectId||'fc_'+Date.now(),name:'Proyek FashClip',updated:new Date().toISOString(),mode:S.mode,char:S.char,view:S.view,pose:S.pose,keys:S.keys.slice(0,500),subtitles:S.subtitles.slice(0,200),url:$('#url').value.slice(0,2000),in:+$('#inPoint').value||0,out:+$('#outPoint').value||0,resolution:$('#resolution').value}}
+function save(){try{let a=JSON.parse(localStorage.getItem('fashclip_pro_v3')||'[]');if(!Array.isArray(a))a=[];const p=data();S.projectId=p.id;a=a.filter(x=>x&&x.id!==p.id);a.unshift(p);localStorage.setItem('fashclip_pro_v3',JSON.stringify(a.slice(0,30)));$('#localStatus').textContent='● TERSIMPAN'}catch(e){log('Penyimpanan lokal gagal: '+e.message,'error')}}
+function load(p){if(!p||p.version!==3)return;S.projectId=String(p.id||'').slice(0,80);S.mode=['2D','3D','4D'].includes(p.mode)?p.mode:'2D';S.char=clamp(p.char,0,3);S.view=p.view==='overlay'?'overlay':'full';S.pose={...S.pose,...(p.pose||{})};S.keys=Array.isArray(p.keys)?p.keys.slice(0,500):[];S.subtitles=Array.isArray(p.subtitles)?p.subtitles.slice(0,200):[];$('#url').value=String(p.url||'').slice(0,2000);$('#inPoint').value=clamp(p.in,0,1e6);$('#outPoint').value=clamp(p.out,0,1e6);$('#viewMode').value=S.view;$('#resolution').value=['960x540','1280x720','640x360'].includes(p.resolution)?p.resolution:'960x540';updatePoseUI();setMode(S.mode);setChar(S.char);drawKeys();drawSubs();page('studio');log('Proyek dimuat')}
+function renderArchive(){let a=[];try{a=JSON.parse(localStorage.getItem('fashclip_pro_v3')||'[]');if(!Array.isArray(a))a=[]}catch(e){log('Arsip tidak dapat dibaca','error')}$('#projects').innerHTML='';if(!a.length){$('#projects').textContent='Belum ada proyek tersimpan.';return}a.slice(0,30).forEach(p=>{const d=document.createElement('div');d.className='project';const info=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('div');b.textContent=p.name||'Proyek';sm.className='tiny';sm.textContent=new Date(p.updated||Date.now()).toLocaleString('id-ID');info.append(b,sm);const actions=document.createElement('div');actions.className='row';const l=document.createElement('button');l.textContent='Muat';l.onclick=()=>load(p);const x=document.createElement('button');x.textContent='Hapus';x.onclick=()=>{a=a.filter(z=>z.id!==p.id);localStorage.setItem('fashclip_pro_v3',JSON.stringify(a));renderArchive()};actions.append(l,x);d.append(info,actions);$('#projects').append(d)})}
+$('#backup').onclick=()=>download('fashclip-pro-backup.json',new Blob([localStorage.getItem('fashclip_pro_v3')||'[]'],{type:'application/json'}));$('#importBtn').onclick=()=>$('#importFile').click();$('#importFile').onchange=async e=>{try{const p=JSON.parse(await e.target.files[0].text());if(!Array.isArray(p)||p.length>100)throw Error('Format arsip salah');const clean=p.filter(x=>x&&x.version===3).slice(0,30).map(x=>({...x,id:String(x.id||'').slice(0,80),name:String(x.name||'Proyek').slice(0,80),url:String(x.url||'').slice(0,2000),keys:Array.isArray(x.keys)?x.keys.slice(0,500):[],subtitles:Array.isArray(x.subtitles)?x.subtitles.slice(0,200):[]}));localStorage.setItem('fashclip_pro_v3',JSON.stringify(clean));renderArchive();log('Arsip berhasil diimpor')}catch(err){log('Impor gagal: '+err.message,'error')}};
+function deviceInfo(){let bytes='Tidak tersedia';try{bytes=(localStorage.getItem('fashclip_pro_v3')||'').length+' B'}catch(e){bytes='Diblokir browser'}$('#device').textContent=[navigator.userAgent,'Platform: '+navigator.platform,'Language: '+navigator.language,'Screen: '+screen.width+'×'+screen.height,'Canvas: '+C.width+'×'+C.height,'MediaRecorder: '+!!window.MediaRecorder,'WebAudio: '+!!(window.AudioContext||window.webkitAudioContext),'JavaScript: AKTIF'].join('\n');$('#storage').textContent=bytes}
+$('#test').onclick=()=>{const tests=[['Canvas 2D',!!X],['RAF',!!requestAnimationFrame],['MediaRecorder',!!window.MediaRecorder],['captureStream',!!C.captureStream],['Web Audio',!!(window.AudioContext||window.webkitAudioContext)],['localStorage',(()=>{try{localStorage.setItem('_fc','1');localStorage.removeItem('_fc');return true}catch(e){return false}})()],['Even canvas',C.width%2===0&&C.height%2===0],['Projection finite',Number.isFinite(project4D(1,2,3,4,5).x)]];$('#testResult').innerHTML=tests.map(([n,v])=>`<div>${v?'✓':'✕'} ${n}: <b style="color:${v?'#4ade80':'#fb7185'}">${v?'LULUS':'GAGAL'}</b></div>`).join('');log('Tes: '+tests.filter(x=>x[1]).length+'/'+tests.length+' lulus')};$('#clearLog').onclick=()=>{S.logs=[];$('#log').textContent='Log dibersihkan'};
+updatePoseUI();drawSubs();deviceInfo();S.raf=requestAnimationFrame(loop);log('FashClip Studio Pro aktif');window.addEventListener('beforeunload',()=>{cancelAnimationFrame(S.raf);if(S.videoURL)URL.revokeObjectURL(S.videoURL)});
+})();
+</script></body></html>
